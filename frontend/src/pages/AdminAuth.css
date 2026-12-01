@@ -10,3 +10,6 @@
 .admin-auth-card button{height:44px;background:#272521;color:#fff;margin-top:22px;font-size:12px}
 .admin-auth-card>a{font-size:11px;text-align:center;text-decoration:underline;margin-top:20px;color:#716d66}
 .admin-auth-error{padding:10px;background:#fbefed;color:#8a3b3b;font-size:11px;line-height:1.5}
+
+.admin-auth-password-hint{font-size:10px;color:#827b70;line-height:1.5;margin-top:7px}
+.admin-auth-card button:disabled{opacity:.65;cursor:wait}
