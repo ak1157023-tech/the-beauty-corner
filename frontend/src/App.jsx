@@ -3,7 +3,7 @@ import MainLayout from './layouts/MainLayout.jsx';
 import HomePage from './pages/HomePage.jsx';
 import InProgressPage from './pages/InProgressPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
-import AdminDashboard from './pages/AdminDashboard.jsx';
+import AdminAuthGate from './pages/AdminAuthGate.jsx';
 
 // Pages scheduled for the next build step. Each one is a real route today, so links never
 // break, and each is replaced by its finished page as we build it.
@@ -40,7 +40,7 @@ const UPCOMING_PAGES = [
 export default function App() {
   return (
     <Routes>
-      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/admin" element={<AdminAuthGate />} />
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         {UPCOMING_PAGES.map(([path, title]) => (
