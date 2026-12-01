@@ -121,7 +121,7 @@ export const createOrder=asyncHandler(async(req,res)=>{
    await trx('inventory').where({variant_id:variant.id}).update({reserved:inv.reserved+qty,updated_at:trx.fn.now()});
   }
   const deliverySetting=(await trx('store_settings').where({key:'delivery.fee'}).first())?.value||{};
-  const cityIsDhaka=/dhaka/i.test(String(b.city||'').trim());
+  const cityIsDhaka=/dhaka|ঢাকা/i.test(String(b.city||'').trim());
   const deliveryAmount=typeof deliverySetting==='number'?deliverySetting:(cityIsDhaka?deliverySetting.dhaka:deliverySetting.outsideDhaka);
   const delivery=Math.max(0,Math.round(Number(deliveryAmount)||0))*100;
   let discount=0;let couponCode=null;
