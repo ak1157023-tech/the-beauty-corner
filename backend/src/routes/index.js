@@ -6,7 +6,7 @@ import { subscribe } from '../controllers/newsletterController.js';
 import { validateBody } from '../middleware/validate.js';
 import { newsletterSchema } from '../validators/newsletter.js';
 import { adminSetupSchema, adminLoginSchema } from '../validators/adminAuth.js';
-import { setupAdmin, loginAdmin, refreshAdmin, logoutAdmin, currentAdmin } from '../controllers/adminAuthController.js';
+import { adminSetupStatus, setupAdmin, loginAdmin, refreshAdmin, logoutAdmin, currentAdmin } from '../controllers/adminAuthController.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
 import { requireTrustedOrigin } from '../middleware/requireTrustedOrigin.js';
 
@@ -26,6 +26,7 @@ router.get('/catalog/categories', categories);
 router.get('/catalog/home', home);
 router.post('/newsletter', newsletterLimiter, validateBody(newsletterSchema), subscribe);
 
+router.get('/admin/auth/setup-status', adminSetupStatus);
 router.post('/admin/auth/setup', requireTrustedOrigin, adminAuthLimiter, validateBody(adminSetupSchema), setupAdmin);
 router.post('/admin/auth/login', requireTrustedOrigin, adminAuthLimiter, validateBody(adminLoginSchema), loginAdmin);
 router.post('/admin/auth/refresh', requireTrustedOrigin, adminAuthLimiter, refreshAdmin);
