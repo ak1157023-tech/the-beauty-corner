@@ -15,6 +15,7 @@ export const productList = asyncHandler(async (req, res) => {
   const result = await getProducts({
     query: req.query.q,
     category: req.query.category,
+    collection: req.query.collection,
     sort: req.query.sort,
     page: req.query.page,
     limit: req.query.limit,
