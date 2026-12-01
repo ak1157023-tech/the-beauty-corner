@@ -1,0 +1,12 @@
+.admin-auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f8f7f4;color:#24221f;font-family:var(--font-body,Arial,sans-serif)}
+.admin-auth-card{width:min(100%,420px);background:#fff;border:1px solid #eeeae3;padding:38px;display:flex;flex-direction:column;box-shadow:0 12px 40px #24221f0a}
+.admin-auth-mark{width:42px;height:42px;display:grid;place-items:center;background:#272521;color:white;font:28px Georgia,serif;margin-bottom:22px}
+.admin-auth-kicker{font-size:9px;letter-spacing:1.5px;color:#8c857a;margin-bottom:8px}
+.admin-auth-card h1{font:30px Georgia,serif;margin:0 0 8px}
+.admin-auth-intro,.admin-auth-card>p:not(.admin-auth-kicker){font-size:12px;color:#89857e;margin-bottom:22px}
+.admin-auth-card label{font-size:11px;font-weight:600;margin:13px 0 7px}
+.admin-auth-card input{height:43px;border:1px solid #e5e0d8;padding:0 12px;background:#fff;color:#24221f;outline:none}
+.admin-auth-card input:focus{border-color:#8c806f}
+.admin-auth-card button{height:44px;background:#272521;color:#fff;margin-top:22px;font-size:12px}
+.admin-auth-card>a{font-size:11px;text-align:center;text-decoration:underline;margin-top:20px;color:#716d66}
+.admin-auth-error{padding:10px;background:#fbefed;color:#8a3b3b;font-size:11px;line-height:1.5}
