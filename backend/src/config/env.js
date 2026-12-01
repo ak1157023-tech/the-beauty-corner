@@ -10,7 +10,6 @@ const schema = z.object({
   ADMIN_SETUP_TOKEN: z.string().min(24).optional(),
   COOKIE_SAME_SITE: z.enum(['strict', 'lax', 'none']).default('lax'),
 });
-
 const parsed = schema.safeParse(process.env);
 if (!parsed.success) {
   console.error('Invalid environment configuration:', parsed.error.flatten().fieldErrors);
@@ -20,13 +19,15 @@ if (parsed.data.NODE_ENV === 'production') {
   const missing = [];
   if (!parsed.data.DATABASE_URL) missing.push('DATABASE_URL');
   if (!parsed.data.ACCESS_TOKEN_SECRET) missing.push('ACCESS_TOKEN_SECRET');
-  if (!parsed.data.ADMIN_SETUP_TOKEN) missing.push('ADMIN_SETUP_TOKEN (remove after first admin setup)');
   if (missing.length) {
     console.error('Missing production environment variables:', missing.join(', '));
     process.exit(1);
   }
+  if (parsed.data.COOKIE_SAME_SITE === 'none' && parsed.data.NODE_ENV !== 'production') {
+    console.error('SameSite=None cookies require HTTPS.');
+    process.exit(1);
+  }
 }
-
 export const env = {
   ...parsed.data,
   corsOrigins: parsed.data.CORS_ORIGINS.split(',').map((origin) => origin.trim().replace(/\/$/, '')).filter(Boolean),
