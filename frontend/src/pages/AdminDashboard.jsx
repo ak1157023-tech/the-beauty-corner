@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import './AdminDashboard.css';
 
-const API=(import.meta.env.VITE_API_URL||'https://the-beauty-corner-api.onrender.com/api/v1').replace(/\/$/,'');
+const configuredApiUrl=(import.meta.env.VITE_API_URL||import.meta.env.VITE_API_BASE_URL||'https://the-beauty-corner-api.onrender.com').trim().replace(/\/+$/,'');
+const API=configuredApiUrl.endsWith('/api/v1')?configuredApiUrl:`${configuredApiUrl}/api/v1`;
 const nav=[['Overview','Overview'],['Products','Products'],['Categories','Categories'],['Orders','Orders'],['Customers','Customers'],['Coupons','Coupons'],['Reviews','Reviews'],['Store settings','Settings']];
 const money=n=>'৳ '+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
 export default function AdminDashboard({accessToken,onLogout}){
