@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { cloudinaryUploadSignature } from '../controllers/cloudinaryController.js';
 import rateLimit from 'express-rate-limit';
 import health from './health.js';
 import { categories, home, publicSettings } from '../controllers/catalogController.js';
@@ -37,6 +38,7 @@ router.post('/admin/auth/refresh', requireTrustedOrigin, adminAuthLimiter, refre
 router.post('/admin/auth/logout', requireTrustedOrigin, logoutAdmin);
 router.get('/admin/auth/me', requireAdmin, currentAdmin);
 router.get('/admin/stats', requireAdmin, adminStats);
+router.post('/admin/uploads/signature', requireAdmin, cloudinaryUploadSignature);
 router.get('/admin/products', requireAdmin, adminProducts);
 router.post('/admin/products', requireAdmin, createProduct);
 router.patch('/admin/products/:id', requireAdmin, updateProduct);
