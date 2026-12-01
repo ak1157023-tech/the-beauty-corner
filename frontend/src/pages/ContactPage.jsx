@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import './StoreFlow.css';
+import './AboutContact.css';
 
 const WHATSAPP = '8801324581626';
 
