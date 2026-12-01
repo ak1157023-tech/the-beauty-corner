@@ -1,0 +1,32 @@
+.banner {
+  padding-block: clamp(3.5rem, 9vw, 7.5rem);
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.title {
+  max-width: 14ch;
+  font-size: var(--text-display-m);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-width: 28rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-8);
+  }
+}

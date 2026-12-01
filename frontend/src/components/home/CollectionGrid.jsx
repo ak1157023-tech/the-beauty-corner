@@ -1,0 +1,38 @@
+import { Link } from 'react-router-dom';
+import ImagePlaceholder from '../ui/ImagePlaceholder.jsx';
+import { DEPARTMENTS } from '../../config/defaults.js';
+import styles from './CollectionGrid.module.css';
+
+// Always shows the five departments. Names and photos come from the database when available.
+export default function CollectionGrid({ categories = [] }) {
+  const tiles = DEPARTMENTS.map((fallback) => {
+    const live = categories.find((c) => c.slug === fallback.slug);
+    return { slug: fallback.slug, name: live?.name ?? fallback.name, imageUrl: live?.imageUrl ?? '' };
+  });
+
+  return (
+    <section className="section" aria-labelledby="collections-title">
+      <div className="container">
+        <h2 id="collections-title" className={styles.title}>
+          Shop by collection
+        </h2>
+        <ul className={styles.grid}>
+          {tiles.map((tile, index) => (
+            <li key={tile.slug} className={`${styles.tile} ${index < 2 ? styles.large : ''}`}>
+              <Link to={`/${tile.slug}`} className={styles.link}>
+                <span className={styles.media}>
+                  {tile.imageUrl ? (
+                    <img src={tile.imageUrl} alt="" loading="lazy" decoding="async" className={styles.image} />
+                  ) : (
+                    <ImagePlaceholder label={`${tile.name} collection, image coming soon`} />
+                  )}
+                </span>
+                <span className={styles.name}>{tile.name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

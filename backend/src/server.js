@@ -1,0 +1,6 @@
+import { createApp } from './app.js';
+import { env } from './config/env.js';
+
+createApp().listen(env.PORT, () => {
+  console.log(`The Beauty Corner API listening on port ${env.PORT} (${env.NODE_ENV})`);
+});

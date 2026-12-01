@@ -1,0 +1,668 @@
+{
+  "_note": "Preview data only. Used when VITE_API_URL is not set. Not your real catalog.",
+  "settings": {
+    "store": {
+      "name": "The Beauty Corner",
+      "tagline": "Elegance in Every Detail.",
+      "phone": "01324581626",
+      "whatsapp": "8801324581626",
+      "email": "",
+      "address": "",
+      "messengerUrl": "",
+      "facebookUrl": "",
+      "instagramUrl": ""
+    },
+    "currency": {
+      "code": "BDT",
+      "symbol": "৳"
+    },
+    "announcement": {
+      "active": true,
+      "text": "Fashion, beauty and jewellery for every occasion."
+    },
+    "hero": {
+      "title": "Elegance in Every Detail.",
+      "subtitle": "Fashion, beauty and jewellery, chosen with care.",
+      "ctaLabel": "Shop new arrivals",
+      "ctaLink": "/new-arrivals",
+      "secondaryLabel": "Explore women",
+      "secondaryLink": "/women",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    "promo": {
+      "active": true,
+      "title": "Beauty, considered.",
+      "text": "Skincare, makeup and accessories selected for your everyday ritual.",
+      "ctaLabel": "Shop beauty",
+      "ctaLink": "/beauty"
+    },
+    "brandStory": {
+      "title": "Elegance in every detail",
+      "body": "The Beauty Corner brings clothing, beauty and jewellery together in one considered edit. Each piece is chosen for its quality, its finish and the way it feels to wear.",
+      "ctaLabel": "Read our story",
+      "ctaLink": "/about",
+      "imageUrl": ""
+    }
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "Men",
+      "slug": "men",
+      "description": "Shirts, tees, denim, outerwear and accessories.",
+      "imageUrl": null,
+      "children": [
+        {
+          "id": 100,
+          "name": "T-Shirts",
+          "slug": "t-shirts"
+        },
+        {
+          "id": 101,
+          "name": "Shirts",
+          "slug": "shirts"
+        },
+        {
+          "id": 102,
+          "name": "Polo Shirts",
+          "slug": "polo-shirts"
+        },
+        {
+          "id": 103,
+          "name": "Pants",
+          "slug": "pants"
+        },
+        {
+          "id": 104,
+          "name": "Jeans",
+          "slug": "jeans"
+        },
+        {
+          "id": 105,
+          "name": "Hoodies",
+          "slug": "hoodies"
+        },
+        {
+          "id": 106,
+          "name": "Jackets",
+          "slug": "jackets"
+        },
+        {
+          "id": 107,
+          "name": "Accessories",
+          "slug": "accessories"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Women",
+      "slug": "women",
+      "description": "Dresses, tops, sarees, kurtis, bags and more.",
+      "imageUrl": null,
+      "children": [
+        {
+          "id": 200,
+          "name": "Dresses",
+          "slug": "dresses"
+        },
+        {
+          "id": 201,
+          "name": "Tops",
+          "slug": "tops"
+        },
+        {
+          "id": 202,
+          "name": "Shirts",
+          "slug": "shirts"
+        },
+        {
+          "id": 203,
+          "name": "T-Shirts",
+          "slug": "t-shirts"
+        },
+        {
+          "id": 204,
+          "name": "Sarees",
+          "slug": "sarees"
+        },
+        {
+          "id": 205,
+          "name": "Kurtis",
+          "slug": "kurtis"
+        },
+        {
+          "id": 206,
+          "name": "Pants",
+          "slug": "pants"
+        },
+        {
+          "id": 207,
+          "name": "Jeans",
+          "slug": "jeans"
+        },
+        {
+          "id": 208,
+          "name": "Bags",
+          "slug": "bags"
+        },
+        {
+          "id": 209,
+          "name": "Accessories",
+          "slug": "accessories"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Kids",
+      "slug": "kids",
+      "description": "Everyday clothing and accessories for children.",
+      "imageUrl": null,
+      "children": [
+        {
+          "id": 300,
+          "name": "Boys Clothing",
+          "slug": "boys-clothing"
+        },
+        {
+          "id": 301,
+          "name": "Girls Clothing",
+          "slug": "girls-clothing"
+        },
+        {
+          "id": 302,
+          "name": "Baby Clothing",
+          "slug": "baby-clothing"
+        },
+        {
+          "id": 303,
+          "name": "Kids Accessories",
+          "slug": "kids-accessories"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Beauty & Cosmetics",
+      "slug": "beauty",
+      "description": "Skincare, makeup and beauty accessories.",
+      "imageUrl": null,
+      "children": [
+        {
+          "id": 400,
+          "name": "Skincare",
+          "slug": "skincare"
+        },
+        {
+          "id": 401,
+          "name": "Makeup",
+          "slug": "makeup"
+        },
+        {
+          "id": 402,
+          "name": "Face Products",
+          "slug": "face-products"
+        },
+        {
+          "id": 403,
+          "name": "Lip Products",
+          "slug": "lip-products"
+        },
+        {
+          "id": 404,
+          "name": "Eye Makeup",
+          "slug": "eye-makeup"
+        },
+        {
+          "id": 405,
+          "name": "Beauty Accessories",
+          "slug": "beauty-accessories"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Jewellery",
+      "slug": "jewellery",
+      "description": "Earrings, necklaces, bracelets, rings and traditional pieces.",
+      "imageUrl": null,
+      "children": [
+        {
+          "id": 500,
+          "name": "Earrings",
+          "slug": "earrings"
+        },
+        {
+          "id": 501,
+          "name": "Necklaces",
+          "slug": "necklaces"
+        },
+        {
+          "id": 502,
+          "name": "Bracelets",
+          "slug": "bracelets"
+        },
+        {
+          "id": 503,
+          "name": "Rings",
+          "slug": "rings"
+        },
+        {
+          "id": 504,
+          "name": "Kashmiri Churi",
+          "slug": "kashmiri-churi"
+        },
+        {
+          "id": 505,
+          "name": "Traditional Jewellery",
+          "slug": "traditional-jewellery"
+        },
+        {
+          "id": 506,
+          "name": "Fashion Jewellery",
+          "slug": "fashion-jewellery"
+        }
+      ]
+    }
+  ],
+  "home": {
+    "newArrivals": [
+      {
+        "id": 1,
+        "slug": "linen-blend-shirt",
+        "name": "Linen Blend Shirt",
+        "departmentName": "Men",
+        "departmentSlug": "men",
+        "subcategoryName": "Shirts",
+        "subcategorySlug": "shirts",
+        "regularPrice": 249000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": true,
+        "isBestSeller": false,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "White",
+            "hex": "#F5F2EB"
+          },
+          {
+            "name": "Sand",
+            "hex": "#CDBFA6"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "slug": "pleated-midi-dress",
+        "name": "Pleated Midi Dress",
+        "departmentName": "Women",
+        "departmentSlug": "women",
+        "subcategoryName": "Dresses",
+        "subcategorySlug": "dresses",
+        "regularPrice": 459000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": true,
+        "isBestSeller": false,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Ivory",
+            "hex": "#EFE8DA"
+          },
+          {
+            "name": "Black",
+            "hex": "#111111"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "slug": "structured-tote-bag",
+        "name": "Structured Tote Bag",
+        "departmentName": "Women",
+        "departmentSlug": "women",
+        "subcategoryName": "Bags",
+        "subcategorySlug": "bags",
+        "regularPrice": 399000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": true,
+        "isBestSeller": false,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Black",
+            "hex": "#111111"
+          },
+          {
+            "name": "Tan",
+            "hex": "#B08A5E"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "slug": "cotton-baby-romper",
+        "name": "Cotton Baby Romper",
+        "departmentName": "Kids",
+        "departmentSlug": "kids",
+        "subcategoryName": "Baby Clothing",
+        "subcategorySlug": "baby-clothing",
+        "regularPrice": 129000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": true,
+        "isBestSeller": false,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Oat",
+            "hex": "#E6DCC8"
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "slug": "pearl-drop-earrings",
+        "name": "Pearl Drop Earrings",
+        "departmentName": "Jewellery",
+        "departmentSlug": "jewellery",
+        "subcategoryName": "Earrings",
+        "subcategorySlug": "earrings",
+        "regularPrice": 159000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": true,
+        "isBestSeller": false,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Gold",
+            "hex": "#C9A961"
+          },
+          {
+            "name": "Silver",
+            "hex": "#C0C0C0"
+          }
+        ]
+      }
+    ],
+    "bestSellers": [
+      {
+        "id": 10,
+        "slug": "matte-lipstick",
+        "name": "Matte Lipstick",
+        "departmentName": "Beauty & Cosmetics",
+        "departmentSlug": "beauty",
+        "subcategoryName": "Lip Products",
+        "subcategorySlug": "lip-products",
+        "regularPrice": 99000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": false,
+        "isBestSeller": true,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Rose",
+            "hex": "#B5656B"
+          },
+          {
+            "name": "Nude",
+            "hex": "#C99A86"
+          },
+          {
+            "name": "Berry",
+            "hex": "#7A2E43"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "slug": "hydrating-face-serum",
+        "name": "Hydrating Face Serum",
+        "departmentName": "Beauty & Cosmetics",
+        "departmentSlug": "beauty",
+        "subcategoryName": "Skincare",
+        "subcategorySlug": "skincare",
+        "regularPrice": 189000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": false,
+        "isBestSeller": true,
+        "inStock": true,
+        "images": [],
+        "colors": []
+      },
+      {
+        "id": 5,
+        "slug": "silk-touch-blouse",
+        "name": "Silk-Touch Blouse",
+        "departmentName": "Women",
+        "departmentSlug": "women",
+        "subcategoryName": "Tops",
+        "subcategorySlug": "tops",
+        "regularPrice": 289000,
+        "salePrice": 239000,
+        "currency": "BDT",
+        "isNewArrival": false,
+        "isBestSeller": true,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Cream",
+            "hex": "#F1E9D8"
+          },
+          {
+            "name": "Rose",
+            "hex": "#D9B8B0"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "slug": "relaxed-fit-hoodie",
+        "name": "Relaxed Fit Hoodie",
+        "departmentName": "Men",
+        "departmentSlug": "men",
+        "subcategoryName": "Hoodies",
+        "subcategorySlug": "hoodies",
+        "regularPrice": 299000,
+        "salePrice": 249000,
+        "currency": "BDT",
+        "isNewArrival": false,
+        "isBestSeller": true,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Black",
+            "hex": "#111111"
+          },
+          {
+            "name": "Stone",
+            "hex": "#B9B2A6"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "slug": "embroidered-cotton-kurti",
+        "name": "Embroidered Cotton Kurti",
+        "departmentName": "Women",
+        "departmentSlug": "women",
+        "subcategoryName": "Kurtis",
+        "subcategorySlug": "kurtis",
+        "regularPrice": 269000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": false,
+        "isBestSeller": true,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Sage",
+            "hex": "#B7BFA8"
+          },
+          {
+            "name": "Sand",
+            "hex": "#CDBFA6"
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "slug": "kashmiri-churi-set",
+        "name": "Kashmiri Churi Set",
+        "departmentName": "Jewellery",
+        "departmentSlug": "jewellery",
+        "subcategoryName": "Kashmiri Churi",
+        "subcategorySlug": "kashmiri-churi",
+        "regularPrice": 219000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": false,
+        "isBestSeller": true,
+        "inStock": false,
+        "images": [],
+        "colors": [
+          {
+            "name": "Gold",
+            "hex": "#C9A961"
+          }
+        ]
+      }
+    ],
+    "featured": [
+      {
+        "id": 3,
+        "slug": "straight-leg-jeans",
+        "name": "Straight Leg Jeans",
+        "departmentName": "Men",
+        "departmentSlug": "men",
+        "subcategoryName": "Jeans",
+        "subcategorySlug": "jeans",
+        "regularPrice": 349000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": false,
+        "isBestSeller": false,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Indigo",
+            "hex": "#2B3A55"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "slug": "pleated-midi-dress",
+        "name": "Pleated Midi Dress",
+        "departmentName": "Women",
+        "departmentSlug": "women",
+        "subcategoryName": "Dresses",
+        "subcategorySlug": "dresses",
+        "regularPrice": 459000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": true,
+        "isBestSeller": false,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Ivory",
+            "hex": "#EFE8DA"
+          },
+          {
+            "name": "Black",
+            "hex": "#111111"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "slug": "structured-tote-bag",
+        "name": "Structured Tote Bag",
+        "departmentName": "Women",
+        "departmentSlug": "women",
+        "subcategoryName": "Bags",
+        "subcategorySlug": "bags",
+        "regularPrice": 399000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": true,
+        "isBestSeller": false,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Black",
+            "hex": "#111111"
+          },
+          {
+            "name": "Tan",
+            "hex": "#B08A5E"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "slug": "hydrating-face-serum",
+        "name": "Hydrating Face Serum",
+        "departmentName": "Beauty & Cosmetics",
+        "departmentSlug": "beauty",
+        "subcategoryName": "Skincare",
+        "subcategorySlug": "skincare",
+        "regularPrice": 189000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": false,
+        "isBestSeller": true,
+        "inStock": true,
+        "images": [],
+        "colors": []
+      },
+      {
+        "id": 11,
+        "slug": "pearl-drop-earrings",
+        "name": "Pearl Drop Earrings",
+        "departmentName": "Jewellery",
+        "departmentSlug": "jewellery",
+        "subcategoryName": "Earrings",
+        "subcategorySlug": "earrings",
+        "regularPrice": 159000,
+        "salePrice": null,
+        "currency": "BDT",
+        "isNewArrival": true,
+        "isBestSeller": false,
+        "inStock": true,
+        "images": [],
+        "colors": [
+          {
+            "name": "Gold",
+            "hex": "#C9A961"
+          },
+          {
+            "name": "Silver",
+            "hex": "#C0C0C0"
+          }
+        ]
+      }
+    ]
+  }
+}
