@@ -1,0 +1,15 @@
+.page{min-height:100vh;background:#f7f6f2;display:grid;place-items:center;padding:24px;color:#171614;font-family:var(--font-body)}
+.card{width:min(100%,430px);background:#fff;border:1px solid #e8e2d8;padding:clamp(25px,5vw,48px);box-shadow:0 18px 55px #21190d08}
+.back{display:inline-block;color:#82796c;font-size:11px;margin-bottom:35px}
+.mark{width:48px;height:48px;border:1px solid #c9bba7;display:grid;place-items:center;font:32px var(--font-display);color:#8b765d;margin-bottom:17px}
+.eyebrow{font-size:9px;letter-spacing:2px;color:#9b8d79;margin:0 0 8px}
+.card h1{font:500 38px/1.1 var(--font-display);margin:0 0 8px}
+.intro{font-size:12px;color:#8a857c;margin-bottom:24px}
+.previewNotice{padding:12px 13px;background:#f4f0e8;border:1px solid #e4d9c8;color:#675a46;font-size:10px;line-height:1.6;margin-bottom:23px}
+.previewNotice b,.previewNotice span{display:block}.previewNotice b{font-weight:600;margin-bottom:3px}
+.card label{display:block;font-size:10px;color:#5f594f;margin:14px 0 6px}
+.card input{width:100%;height:43px;border:1px solid #e6e1d9;background:#faf9f6;padding:0 12px;font-size:12px}
+.card input:disabled{color:#a8a197;cursor:not-allowed}
+.submit{width:100%;height:45px;margin-top:22px;background:#cfc6b8;color:#fff;font-size:11px;letter-spacing:1px;cursor:not-allowed}
+.note{text-align:center;color:#a29b91;font-size:9px;line-height:1.6;margin:13px 0 20px}
+.previewLink{display:block;text-align:center;color:#6d5b42;font-size:11px;text-decoration:underline;text-underline-offset:4px}
