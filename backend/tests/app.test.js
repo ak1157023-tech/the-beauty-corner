@@ -39,4 +39,26 @@ describe('API foundation', () => {
     const blocked = await request(app).get('/api/v1/health').set('Origin', 'https://evil.example');
     expect(blocked.headers['access-control-allow-origin']).toBeUndefined();
   });
+
+  it('protects admin identity endpoint from anonymous requests', async () => {
+    const res = await request(app).get('/api/v1/admin/auth/me');
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('UNAUTHENTICATED');
+  });
+
+  it('rejects weak first-admin passwords before database access', async () => {
+    const res = await request(app).post('/api/v1/admin/auth/setup').send({
+      fullName: 'Store Owner', email: 'owner@example.com', password: 'short',
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
+  it('rejects admin auth requests from untrusted browser origins', async () => {
+    const res = await request(app).post('/api/v1/admin/auth/login')
+      .set('Origin', 'https://evil.example')
+      .send({ email: 'owner@example.com', password: 'some-password' });
+    expect(res.status).toBe(403);
+    expect(res.body.error.code).toBe('UNTRUSTED_ORIGIN');
+  });
 });
