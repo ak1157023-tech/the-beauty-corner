@@ -18,6 +18,10 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - name: Report dependency vulnerabilities
+        run: |
+          npm audit --json > audit-report.json || true
+          node -e "const r=require('./audit-report.json'); console.log(JSON.stringify(r.vulnerabilities || {}, null, 2));"
       - run: npm test
         env:
           NODE_ENV: test
