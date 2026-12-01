@@ -21,7 +21,6 @@ const UPCOMING_PAGES = [
   ['/beauty/:sub', 'Beauty & Cosmetics'],
   ['/jewellery/:sub', 'Jewellery'],
 
-  ['/search', 'Search'],
   ['/wishlist', 'Wishlist'],
 
 
