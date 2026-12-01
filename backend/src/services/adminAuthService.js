@@ -48,11 +48,14 @@ export async function createRefreshSession(admin, req, trx = db) {
   return token;
 }
 
-export async function createFirstAdmin({ fullName, email, password }, setupToken) {
-  const configured = env.ADMIN_SETUP_TOKEN;
-  if (!configured || !setupToken) return { error: 'SETUP_UNAVAILABLE' };
-  const expected = Buffer.from(configured), supplied = Buffer.from(setupToken);
-  if (expected.length !== supplied.length || !timingSafeEqual(expected, supplied)) return { error: 'INVALID_SETUP_TOKEN' };
+export async function getAdminSetupStatus() {
+  if (!env.ADMIN_SETUP_ENABLED) return false;
+  const existing = await db('admin_users').count({ total: '*' }).first();
+  return Number(existing.total) === 0;
+}
+
+export async function createFirstAdmin({ fullName, email, password }) {
+  if (!env.ADMIN_SETUP_ENABLED) return { error: 'SETUP_UNAVAILABLE' };
   return db.transaction(async (trx) => {
     await trx.raw('SELECT pg_advisory_xact_lock(?)', [721903114]);
     const existing = await trx('admin_users').count({ total: '*' }).first();
