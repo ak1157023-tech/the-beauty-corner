@@ -3,13 +3,13 @@ import ImagePlaceholder from '../ui/ImagePlaceholder.jsx';
 import PriceTag from './PriceTag.jsx';
 import { discountPercent } from '../../utils/format.js';
 import styles from './ProductCard.module.css';
-import { useCart } from '../../context/CartContext.jsx';
+import { useOptionalCart } from '../../context/CartContext.jsx';
 
 const MAX_SWATCHES = 4;
 
 export default function ProductCard({ product, symbol = '৳' }) {
   const { slug, name, images = [], regularPrice, salePrice, isNewArrival, inStock, colors = [] } = product;
-  const { wishlist, toggleWishlist } = useCart();
+  const { wishlist, toggleWishlist } = useOptionalCart();
   const isSaved = wishlist.some((item) => item.id === product.id);
   const href = `/product/${slug}`;
   const percent = discountPercent(regularPrice, salePrice);
