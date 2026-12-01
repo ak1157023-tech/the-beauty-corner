@@ -3,9 +3,11 @@ import MainLayout from './layouts/MainLayout.jsx';
 import HomePage from './pages/HomePage.jsx';
 import InProgressPage from './pages/InProgressPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import AdminDashboardPage from './admin/AdminDashboardPage.jsx';
+import AdminLoginPage from './admin/AdminLoginPage.jsx';
 
-// Pages scheduled for the next build step. Each one is a real route today, so links never
-// break, and each is replaced by its finished page as we build it.
+// Admin routes are intentionally separate from the public storefront layout.
+// Authentication and data permissions will be connected in the backend phase.
 const UPCOMING_PAGES = [
   ['/shop', 'Shop'],
   ['/men', 'Men'],
@@ -39,6 +41,8 @@ const UPCOMING_PAGES = [
 export default function App() {
   return (
     <Routes>
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route path="/admin" element={<AdminDashboardPage />} />
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         {UPCOMING_PAGES.map(([path, title]) => (
