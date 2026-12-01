@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import AdminDashboard from './AdminDashboard.jsx';
 import './AdminAuth.css';
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api/v1').replace(/\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api/v1').replace(/\/$/, '');
 
 export default function AdminAuthGate() {
   const [status, setStatus] = useState('checking');
