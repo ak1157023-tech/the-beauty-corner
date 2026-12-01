@@ -120,8 +120,10 @@ export const createOrder=asyncHandler(async(req,res)=>{
    snapshot.push({productId:p.id,variantId:variant.id,name:p.name,sku:variant.sku,attributes:variant.attributes,unitPrice:price/100,quantity:qty,image:(await trx('product_images').where({product_id:p.id}).orderBy('sort_order').first())?.url||null});
    await trx('inventory').where({variant_id:variant.id}).update({reserved:inv.reserved+qty,updated_at:trx.fn.now()});
   }
-  const deliverySetting=(await trx('store_settings').where({key:'delivery.fee'}).first())?.value;
-  const delivery=Math.max(0,Math.round(Number(deliverySetting?.amount)||0))*100;
+  const deliverySetting=(await trx('store_settings').where({key:'delivery.fee'}).first())?.value||{};
+  const cityIsDhaka=/dhaka/i.test(String(b.city||'').trim());
+  const deliveryAmount=typeof deliverySetting==='number'?deliverySetting:(cityIsDhaka?deliverySetting.dhaka:deliverySetting.outsideDhaka);
+  const delivery=Math.max(0,Math.round(Number(deliveryAmount)||0))*100;
   let discount=0;let couponCode=null;
   const requestedCode=String(b.couponCode||'').trim().toUpperCase();
   if(requestedCode){
