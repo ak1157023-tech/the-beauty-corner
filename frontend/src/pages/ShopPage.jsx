@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import ProductCard from '../components/product/ProductCard.jsx';
 import StateMessage from '../components/ui/StateMessage.jsx';
@@ -7,17 +8,18 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { apiGet } from '../services/api.js';
 import './ShopPage.css';
 
-export default function ShopPage({ title = 'Shop all', categorySlug = '', collection = '' }) {
+export default function ShopPage({ title = 'Shop all', categorySlug = '', departmentSlug = '', collection = '' }) {
+  const { sub = '' } = useParams();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState(categorySlug);
-  useEffect(() => { setCategory(categorySlug); setPage(1); }, [categorySlug, collection]);
+  useEffect(() => { setCategory(categorySlug); setPage(1); }, [categorySlug, departmentSlug, sub, collection]);
   const [sort, setSort] = useState('newest');
   const [page, setPage] = useState(1);
   const { categories } = useCategories();
   const { settings } = useStoreSettings();
-  const params = new URLSearchParams({ q: search, category, collection, sort, page: String(page), limit: '24' });
+  const params = new URLSearchParams({ q: search, category, department: departmentSlug, subcategory: sub, collection, sort, page: String(page), limit: '24' });
   const catalog = useQuery({
-    queryKey: ['products', search, category, collection, sort, page],
+    queryKey: ['products', search, category, departmentSlug, sub, collection, sort, page],
     queryFn: () => apiGet('/catalog/products?' + params.toString()),
     placeholderData: (previousData) => previousData,
   });
@@ -29,6 +31,8 @@ export default function ShopPage({ title = 'Shop all', categorySlug = '', collec
 
   const products = catalog.data?.products ?? [];
   const pagination = catalog.data?.pagination;
+  const subcategoryName = categories.flatMap((item) => item.children ?? []).find((item) => item.slug === sub)?.name;
+  const heading = subcategoryName ? title + ' / ' + subcategoryName : title;
   const allCategories = categories.flatMap((item) => [
     { slug: item.slug, name: item.name },
     ...(item.children ?? []).map((child) => ({ slug: child.slug, name: '— ' + child.name })),
@@ -39,7 +43,7 @@ export default function ShopPage({ title = 'Shop all', categorySlug = '', collec
       <div className="container">
         <header className="shop-heading">
           <p className="shop-eyebrow">THE BEAUTY CORNER</p>
-          <h1>{title}</h1>
+          <h1>{heading}</h1>
           <p>Thoughtfully selected fashion, beauty and jewellery.</p>
         </header>
 
@@ -55,7 +59,7 @@ export default function ShopPage({ title = 'Shop all', categorySlug = '', collec
           </label>
           <label className="shop-filter">
             <span className="sr-only">Filter by category</span>
-            <select value={category} onChange={(event) => { setCategory(event.target.value); setPage(1); }}>
+            <select disabled={Boolean(sub)} value={sub || category} onChange={(event) => { setCategory(event.target.value); setPage(1); }}>
               <option value="">All categories</option>
               {allCategories.map((item) => <option value={item.slug} key={item.slug}>{item.name}</option>)}
             </select>
