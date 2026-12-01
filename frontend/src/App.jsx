@@ -4,32 +4,28 @@ import HomePage from './pages/HomePage.jsx';
 import InProgressPage from './pages/InProgressPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import AdminAuthGate from './pages/AdminAuthGate.jsx';
+import ShopPage from './pages/ShopPage.jsx';
+import ProductPage from './pages/ProductPage.jsx';
+import CartPage from './pages/CartPage.jsx';
+import CheckoutPage from './pages/CheckoutPage.jsx';
+import OrderTrackingPage from './pages/OrderTrackingPage.jsx';
+import AboutPage from './pages/AboutPage.jsx';
+import ContactPage from './pages/ContactPage.jsx';
+import AccountPage from './pages/AccountPage.jsx';
 
 // Pages scheduled for the next build step. Each one is a real route today, so links never
 // break, and each is replaced by its finished page as we build it.
 const UPCOMING_PAGES = [
-  ['/shop', 'Shop'],
-  ['/men', 'Men'],
   ['/men/:sub', 'Men'],
-  ['/women', 'Women'],
   ['/women/:sub', 'Women'],
-  ['/kids', 'Kids'],
   ['/kids/:sub', 'Kids'],
-  ['/beauty', 'Beauty & Cosmetics'],
   ['/beauty/:sub', 'Beauty & Cosmetics'],
-  ['/jewellery', 'Jewellery'],
   ['/jewellery/:sub', 'Jewellery'],
-  ['/new-arrivals', 'New Arrivals'],
-  ['/best-sellers', 'Best Sellers'],
-  ['/product/:slug', 'Product'],
-  ['/search', 'Search'],
+
   ['/wishlist', 'Wishlist'],
-  ['/cart', 'Shopping bag'],
-  ['/checkout', 'Checkout'],
-  ['/account', 'My account'],
-  ['/order-tracking', 'Track your order'],
-  ['/about', 'About us'],
-  ['/contact', 'Contact us'],
+
+
+
   ['/faq', 'FAQ'],
   ['/privacy-policy', 'Privacy policy'],
   ['/terms', 'Terms and conditions'],
@@ -43,6 +39,22 @@ export default function App() {
       <Route path="/admin" element={<AdminAuthGate />} />
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
+        <Route path="/shop" element={<ShopPage />} />
+        <Route path="/men" element={<ShopPage title="Men" categorySlug="men" />} />
+        <Route path="/women" element={<ShopPage title="Women" categorySlug="women" />} />
+        <Route path="/kids" element={<ShopPage title="Kids" categorySlug="kids" />} />
+        <Route path="/beauty" element={<ShopPage title="Beauty & Cosmetics" categorySlug="beauty" />} />
+        <Route path="/jewellery" element={<ShopPage title="Jewellery" categorySlug="jewellery" />} />
+        <Route path="/new-arrivals" element={<ShopPage title="New Arrivals" collection="new-arrivals" />} />
+        <Route path="/best-sellers" element={<ShopPage title="Best Sellers" collection="best-sellers" />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/account" element={<AccountPage />} />
+        <Route path="/search" element={<ShopPage title="Search products" />} />
+        <Route path="/product/:slug" element={<ProductPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/order-tracking" element={<OrderTrackingPage />} />
         {UPCOMING_PAGES.map(([path, title]) => (
           <Route key={path} path={path} element={<InProgressPage title={title} />} />
         ))}
