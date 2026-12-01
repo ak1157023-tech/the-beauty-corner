@@ -11,6 +11,7 @@ export default function AdminAuthGate() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [setupCode, setSetupCode] = useState('');
   const [accessToken, setAccessToken] = useState('');
   const started = useRef(false);
 
@@ -58,7 +59,7 @@ export default function AdminAuthGate() {
       const response = await fetch(`${API_BASE}/admin/auth/setup`, {
         method: 'POST',
         credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-admin-setup-token': setupCode },
         body: JSON.stringify({ fullName, email, password }),
       });
       const data = await response.json().catch(() => ({}));
@@ -66,6 +67,7 @@ export default function AdminAuthGate() {
       setAccessToken(data.accessToken);
       setPassword('');
       setConfirmPassword('');
+      setSetupCode('');
       setStatus('ready');
     } catch (err) {
       setError(err.message || 'Could not create the admin account. Please try again.');
@@ -110,6 +112,8 @@ export default function AdminAuthGate() {
         <p className="admin-auth-intro">{isSignup ? 'Set your own admin email and password. This one-time signup closes after the first account is created.' : 'Sign in to manage your store workspace.'}</p>
         {error && <div className="admin-auth-error" role="alert">{error}</div>}
         {isSignup && <>
+          <label htmlFor="admin-setup-code">One-time signup code</label>
+          <input id="admin-setup-code" type="password" autoComplete="off" value={setupCode} onChange={(e) => setSetupCode(e.target.value)} required />
           <label htmlFor="admin-full-name">Your name</label>
           <input id="admin-full-name" type="text" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} minLength={2} maxLength={100} required />
         </>}
