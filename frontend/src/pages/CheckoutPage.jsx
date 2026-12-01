@@ -16,6 +16,8 @@ export default function CheckoutPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [order, setOrder] = useState(null);
+  const cityIsDhaka = /dhaka/i.test(form.city.trim());
+  const deliveryFee = form.city.trim() ? (cityIsDhaka ? 70 : 130) : 0;
   useDocumentMeta({ title: 'Checkout' });
 
   async function submit(event) {
@@ -55,7 +57,7 @@ export default function CheckoutPage() {
       <label className="store-field">Phone number<input required type="tel" autoComplete="tel" value={form.phone} onChange={(e) => setForm({...form,phone:e.target.value})}/></label>
       <label className="store-field">Email (optional)<input type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({...form,email:e.target.value})}/></label>
       <label className="store-field">Full address<textarea required rows="3" autoComplete="street-address" value={form.address} onChange={(e) => setForm({...form,address:e.target.value})}/></label>
-      <div className="checkout-two"><label className="store-field">City / District<input required value={form.city} onChange={(e) => setForm({...form,city:e.target.value})}/></label><label className="store-field">Area (optional)<input value={form.area} onChange={(e) => setForm({...form,area:e.target.value})}/></label></div>
+      <div className="checkout-two"><label className="store-field">City / District<input required value={form.city} onChange={(e) => setForm({...form,city:e.target.value})} placeholder="Enter Dhaka or your district"/><small>{form.city.trim() ? (cityIsDhaka ? 'Dhaka delivery charge: ৳70' : 'Outside Dhaka delivery charge: ৳130') : 'Enter your city or district to calculate delivery.'}</small></label><label className="store-field">Area (optional)<input value={form.area} onChange={(e) => setForm({...form,area:e.target.value})}/></label></div>
       <label className="store-field">Order note (optional)<textarea rows="2" value={form.note} onChange={(e) => setForm({...form,note:e.target.value})}/></label>
       <h2>Discount coupon</h2>
       <label className="store-field">Coupon code (optional)<input autoComplete="off" value={form.couponCode} onChange={(e)=>setForm({...form,couponCode:e.target.value.toUpperCase()})} placeholder="Enter coupon code"/></label>
@@ -68,6 +70,6 @@ export default function CheckoutPage() {
       {error && <p className="store-error" role="alert">{error}</p>}
       <button className="store-primary-button" disabled={busy}>{busy?'Placing order…':'Place order'}</button>
     </form>
-    <aside className="cart-summary"><h2>Order summary</h2>{items.map((item)=><div className="summary-line" key={item.variantId}><span>{item.name} × {item.quantity}</span><strong>{formatPrice(item.unitPrice*item.quantity,settings.currency.symbol)}</strong></div>)}<div className="summary-total"><span>Subtotal</span><strong>{formatPrice(subtotal,settings.currency.symbol)}</strong></div><p>Delivery charge will be confirmed by the store.</p></aside></div>
+    <aside className="cart-summary"><h2>Order summary</h2>{items.map((item)=><div className="summary-line" key={item.variantId}><span>{item.name} × {item.quantity}</span><strong>{formatPrice(item.unitPrice*item.quantity,settings.currency.symbol)}</strong></div>)}<div className="summary-line"><span>Delivery charge</span><strong>{form.city.trim() ? formatPrice(deliveryFee*100,settings.currency.symbol) : 'Select city'}</strong></div><div className="summary-total"><span>Estimated total</span><strong>{formatPrice(subtotal+deliveryFee*100,settings.currency.symbol)}</strong></div><p>Final delivery fee is confirmed by your selected city: Dhaka ৳70, outside Dhaka ৳130. Any coupon discount is applied when you place the order.</p></aside></div>
   </div></section>;
 }
