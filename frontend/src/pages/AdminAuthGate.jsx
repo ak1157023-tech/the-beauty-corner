@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import AdminDashboard from './AdminDashboard.jsx';
 import './AdminAuth.css';
 
-const API_BASE = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'https://the-beauty-corner-api.onrender.com/api/v1').replace(/\/$/, '');
+const configuredApiUrl = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'https://the-beauty-corner-api.onrender.com').trim().replace(/\/+$/, '');
+const API_BASE = configuredApiUrl.endsWith('/api/v1') ? configuredApiUrl : `${configuredApiUrl}/api/v1`;
 
 export default function AdminAuthGate() {
   const [status, setStatus] = useState('checking');
