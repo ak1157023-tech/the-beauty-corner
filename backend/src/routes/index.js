@@ -1,4 +1,7 @@
 import { Router } from 'express';
+import { register, login, refresh, logout, currentCustomer, customerOrders } from '../controllers/customerAuthController.js';
+import { customerRegisterSchema, customerLoginSchema } from '../validators/customerAuth.js';
+import { requireCustomer } from '../middleware/requireCustomer.js';
 import { cloudinaryUploadSignature } from '../controllers/cloudinaryController.js';
 import rateLimit from 'express-rate-limit';
 import health from './health.js';
@@ -18,6 +21,10 @@ const newsletterLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false,
   message: { error: { code: 'RATE_LIMITED', message: 'Too many attempts. Please try again later.' } },
 });
+const customerAuthLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false,
+  message: { error: { code: 'RATE_LIMITED', message: 'Too many account attempts. Please try again later.' } },
+});
 const adminAuthLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false,
   message: { error: { code: 'RATE_LIMITED', message: 'Too many sign-in attempts. Please try again later.' } },
@@ -30,6 +37,13 @@ router.get('/catalog/home', home);
 router.get('/catalog/products', productList);
 router.get('/catalog/products/:slug', productDetails);
 router.post('/newsletter', newsletterLimiter, validateBody(newsletterSchema), subscribe);
+
+router.post('/customer/auth/register', requireTrustedOrigin, customerAuthLimiter, validateBody(customerRegisterSchema), register);
+router.post('/customer/auth/login', requireTrustedOrigin, customerAuthLimiter, validateBody(customerLoginSchema), login);
+router.post('/customer/auth/refresh', requireTrustedOrigin, customerAuthLimiter, refresh);
+router.post('/customer/auth/logout', requireTrustedOrigin, logout);
+router.get('/customer/auth/me', requireCustomer, currentCustomer);
+router.get('/customer/orders', requireCustomer, customerOrders);
 
 router.post('/store/orders', createOrder);
 router.get('/store/orders/track', trackOrder);
