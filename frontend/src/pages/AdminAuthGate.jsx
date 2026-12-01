@@ -26,7 +26,7 @@ export default function AdminAuthGate() {
       .catch(() => { setError('Backend connection failed. Please check the API URL and try again.'); setStatus('error'); });
   }, []);
 
-  async function signIn(event) {
+  async function signOut() {\n    await fetch(`${API_BASE}/admin/auth/logout`, { method: 'POST', credentials: 'include' }).catch(() => {});\n    setAccessToken('');\n    setPassword('');\n    setStatus('login');\n  }\n\n  async function signIn(event) {
     event.preventDefault();
     setError('');
     setStatus('submitting');
@@ -47,7 +47,7 @@ export default function AdminAuthGate() {
     }
   }
 
-  if (status === 'ready') return <AdminDashboard accessToken={accessToken} />;
+  if (status === 'ready') return <AdminDashboard accessToken={accessToken} onLogout={signOut} />;
   if (status === 'checking' || status === 'submitting') {
     return <main className="admin-auth-screen"><div className="admin-auth-card"><span className="admin-auth-mark">B</span><p>{status === 'checking' ? 'Checking secure admin session…' : 'Signing you in…'}</p></div></main>;
   }
