@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import ProductCard from '../components/product/ProductCard.jsx';
 import StateMessage from '../components/ui/StateMessage.jsx';
@@ -7,16 +7,17 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { apiGet } from '../services/api.js';
 import './ShopPage.css';
 
-export default function ShopPage() {
+export default function ShopPage({ title = 'Shop all', categorySlug = '', collection = '' }) {
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('');
+  const [category, setCategory] = useState(categorySlug);
+  useEffect(() => { setCategory(categorySlug); setPage(1); }, [categorySlug, collection]);
   const [sort, setSort] = useState('newest');
   const [page, setPage] = useState(1);
   const { categories } = useCategories();
   const { settings } = useStoreSettings();
-  const params = new URLSearchParams({ q: search, category, sort, page: String(page), limit: '24' });
+  const params = new URLSearchParams({ q: search, category, collection, sort, page: String(page), limit: '24' });
   const catalog = useQuery({
-    queryKey: ['products', search, category, sort, page],
+    queryKey: ['products', search, category, collection, sort, page],
     queryFn: () => apiGet('/catalog/products?' + params.toString()),
     placeholderData: (previousData) => previousData,
   });
@@ -38,7 +39,7 @@ export default function ShopPage() {
       <div className="container">
         <header className="shop-heading">
           <p className="shop-eyebrow">THE BEAUTY CORNER</p>
-          <h1>Shop all</h1>
+          <h1>{title}</h1>
           <p>Thoughtfully selected fashion, beauty and jewellery.</p>
         </header>
 
