@@ -55,7 +55,44 @@ export const saveCategory=asyncHandler(async(req,res)=>{const b=req.body||{};if(
 export const deleteCategory=asyncHandler(async(req,res)=>{const id=Number(req.params.id);try{const n=await db('categories').where({id}).del();if(!n)throw new HttpError(404,'NOT_FOUND','Category not found.');res.status(204).end();}catch(e){if(e.code==='23503')throw new HttpError(409,'CATEGORY_IN_USE','Move or delete its products and subcategories first.');throw e;}});
 
 export const adminOrders=asyncHandler(async(_req,res)=>{const orders=await db('orders').orderBy('created_at','desc').limit(300);res.json({orders});});
-export const updateOrder=asyncHandler(async(req,res)=>{const id=Number(req.params.id),status=String(req.body.status||'');const allowed=['pending','confirmed','processing','shipped','delivered','cancelled'];if(!allowed.includes(status))throw new HttpError(400,'INVALID_STATUS','Invalid order status.');const [order]=await db('orders').where({id}).update({status,updated_at:db.fn.now()}).returning('*');if(!order)throw new HttpError(404,'NOT_FOUND','Order not found.');await db('order_status_history').insert({order_id:id,status,changed_by:req.admin.id,note:req.body.note||null});res.json({order});});
+export const updateOrder=asyncHandler(async(req,res)=>{
+ const id=Number(req.params.id),status=String(req.body.status||'');
+ const allowed=['pending','confirmed','processing','shipped','delivered','cancelled'];
+ if(!allowed.includes(status))throw new HttpError(400,'INVALID_STATUS','Invalid order status.');
+ const order=await db.transaction(async trx=>{
+  const current=await trx('orders').where({id}).forUpdate().first();
+  if(!current)throw new HttpError(404,'NOT_FOUND','Order not found.');
+  if(current.status==='delivered'&&status!=='delivered')throw new HttpError(409,'ORDER_ALREADY_DELIVERED','A delivered order cannot be moved backwards.');
+  const items=Array.isArray(current.items_snapshot)?current.items_snapshot:[];
+  if(current.status==='cancelled'&&status!=='cancelled'){
+   for(const item of items){
+    const qty=Math.max(1,Number(item.quantity)||1);
+    const inv=await trx('inventory').where({variant_id:Number(item.variantId)}).forUpdate().first();
+    if(!inv||inv.quantity_on_hand-inv.reserved<qty)throw new HttpError(409,'OUT_OF_STOCK','Stock is no longer available to reopen this order.');
+    await trx('inventory').where({variant_id:Number(item.variantId)}).update({reserved:inv.reserved+qty,updated_at:trx.fn.now()});
+   }
+  }
+  if(status==='cancelled'&&current.status!=='cancelled'){
+   for(const item of items){
+    const qty=Math.max(1,Number(item.quantity)||1);
+    const inv=await trx('inventory').where({variant_id:Number(item.variantId)}).forUpdate().first();
+    if(inv)await trx('inventory').where({variant_id:Number(item.variantId)}).update({reserved:Math.max(0,inv.reserved-qty),updated_at:trx.fn.now()});
+   }
+  }
+  if(status==='delivered'&&current.status!=='delivered'){
+   for(const item of items){
+    const qty=Math.max(1,Number(item.quantity)||1);
+    const inv=await trx('inventory').where({variant_id:Number(item.variantId)}).forUpdate().first();
+    if(!inv||inv.quantity_on_hand<qty||inv.reserved<qty)throw new HttpError(409,'INVENTORY_MISMATCH','Reserved stock is not available to complete this order.');
+    await trx('inventory').where({variant_id:Number(item.variantId)}).update({quantity_on_hand:inv.quantity_on_hand-qty,reserved:inv.reserved-qty,updated_at:trx.fn.now()});
+   }
+  }
+  const [saved]=await trx('orders').where({id}).update({status,updated_at:trx.fn.now()}).returning('*');
+  await trx('order_status_history').insert({order_id:id,status,changed_by:req.admin.id,note:req.body.note||null});
+  return saved;
+ });
+ res.json({order});
+});
 export const adminCustomers=asyncHandler(async(_req,res)=>{const customers=await db('customers').orderBy('created_at','desc').limit(500);res.json({customers});});
 export const adminSettings=asyncHandler(async(_req,res)=>res.json({settings:await db('store_settings').select('*').orderBy('key')}));
 export const updateSettings=asyncHandler(async(req,res)=>{const values=req.body.settings;if(!values||typeof values!=='object'||Array.isArray(values))throw new HttpError(400,'INVALID_SETTINGS','Settings object is required.');for(const [key,value] of Object.entries(values)){if(!/^[a-z0-9_.-]{1,80}$/i.test(key))continue;await db('store_settings').insert({key,value:JSON.stringify(value),is_public:false,updated_at:db.fn.now()}).onConflict('key').merge({value:JSON.stringify(value),updated_at:db.fn.now()});}res.json({settings:await db('store_settings').select('*').orderBy('key')});});
