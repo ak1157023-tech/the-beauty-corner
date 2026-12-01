@@ -10,6 +10,9 @@ const schema = z.object({
   ADMIN_SETUP_ENABLED: z.enum(['true', 'false']).default('false'),
   ADMIN_SETUP_TOKEN: z.string().min(32).optional(),
   COOKIE_SAME_SITE: z.enum(['strict', 'lax', 'none']).default('lax'),
+  CLOUDINARY_CLOUD_NAME: z.string().optional(),
+  CLOUDINARY_API_KEY: z.string().optional(),
+  CLOUDINARY_API_SECRET: z.string().optional(),
 });
 const parsed = schema.safeParse(process.env);
 if (!parsed.success) {
