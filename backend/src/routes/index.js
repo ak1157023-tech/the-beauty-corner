@@ -8,6 +8,7 @@ import { newsletterSchema } from '../validators/newsletter.js';
 import { adminSetupSchema, adminLoginSchema } from '../validators/adminAuth.js';
 import { setupAdmin, loginAdmin, refreshAdmin, logoutAdmin, currentAdmin } from '../controllers/adminAuthController.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
+import { requireTrustedOrigin } from '../middleware/requireTrustedOrigin.js';
 
 const router = Router();
 const newsletterLimiter = rateLimit({
@@ -25,10 +26,10 @@ router.get('/catalog/categories', categories);
 router.get('/catalog/home', home);
 router.post('/newsletter', newsletterLimiter, validateBody(newsletterSchema), subscribe);
 
-router.post('/admin/auth/setup', adminAuthLimiter, validateBody(adminSetupSchema), setupAdmin);
-router.post('/admin/auth/login', adminAuthLimiter, validateBody(adminLoginSchema), loginAdmin);
-router.post('/admin/auth/refresh', adminAuthLimiter, refreshAdmin);
-router.post('/admin/auth/logout', logoutAdmin);
+router.post('/admin/auth/setup', requireTrustedOrigin, adminAuthLimiter, validateBody(adminSetupSchema), setupAdmin);
+router.post('/admin/auth/login', requireTrustedOrigin, adminAuthLimiter, validateBody(adminLoginSchema), loginAdmin);
+router.post('/admin/auth/refresh', requireTrustedOrigin, adminAuthLimiter, refreshAdmin);
+router.post('/admin/auth/logout', requireTrustedOrigin, logoutAdmin);
 router.get('/admin/auth/me', requireAdmin, currentAdmin);
 
 export default router;
