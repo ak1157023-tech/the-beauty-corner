@@ -11,6 +11,7 @@ import CheckoutPage from './pages/CheckoutPage.jsx';
 import OrderTrackingPage from './pages/OrderTrackingPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
+import WishlistPage from './pages/WishlistPage.jsx';
 
 // Pages scheduled for the next build step. Each one is a real route today, so links never
 // break, and each is replaced by its finished page as we build it.
@@ -21,7 +22,6 @@ const UPCOMING_PAGES = [
   ['/beauty/:sub', 'Beauty & Cosmetics'],
   ['/jewellery/:sub', 'Jewellery'],
 
-  ['/wishlist', 'Wishlist'],
 
 
   ['/account', 'My account'],
@@ -49,6 +49,7 @@ export default function App() {
         <Route path="/best-sellers" element={<ShopPage title="Best Sellers" collection="best-sellers" />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/search" element={<ShopPage title="Search products" />} />
         <Route path="/product/:slug" element={<ProductPage />} />
         <Route path="/cart" element={<CartPage />} />
