@@ -62,3 +62,7 @@ export function useCart() {
   if (!value) throw new Error('useCart must be used inside CartProvider');
   return value;
 }
+
+export function useOptionalCart() {
+  return useContext(CartContext) || { wishlist: [], toggleWishlist: () => {} };
+}
