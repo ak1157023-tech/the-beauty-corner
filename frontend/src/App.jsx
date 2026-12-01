@@ -5,6 +5,10 @@ import InProgressPage from './pages/InProgressPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import AdminAuthGate from './pages/AdminAuthGate.jsx';
 import ShopPage from './pages/ShopPage.jsx';
+import ProductPage from './pages/ProductPage.jsx';
+import CartPage from './pages/CartPage.jsx';
+import CheckoutPage from './pages/CheckoutPage.jsx';
+import OrderTrackingPage from './pages/OrderTrackingPage.jsx';
 
 // Pages scheduled for the next build step. Each one is a real route today, so links never
 // break, and each is replaced by its finished page as we build it.
@@ -21,13 +25,13 @@ const UPCOMING_PAGES = [
   ['/jewellery/:sub', 'Jewellery'],
   ['/new-arrivals', 'New Arrivals'],
   ['/best-sellers', 'Best Sellers'],
-  ['/product/:slug', 'Product'],
+
   ['/search', 'Search'],
   ['/wishlist', 'Wishlist'],
-  ['/cart', 'Shopping bag'],
-  ['/checkout', 'Checkout'],
+
+
   ['/account', 'My account'],
-  ['/order-tracking', 'Track your order'],
+
   ['/about', 'About us'],
   ['/contact', 'Contact us'],
   ['/faq', 'FAQ'],
@@ -44,6 +48,10 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="/shop" element={<ShopPage />} />
+        <Route path="/product/:slug" element={<ProductPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/order-tracking" element={<OrderTrackingPage />} />
         {UPCOMING_PAGES.map(([path, title]) => (
           <Route key={path} path={path} element={<InProgressPage title={title} />} />
         ))}
