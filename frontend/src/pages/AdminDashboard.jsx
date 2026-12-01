@@ -14,7 +14,7 @@ const stats = [
   { label: 'Customers', value: '—', change: 'Customer data not connected', icon: '♙' },
 ];
 
-export default function AdminDashboard() {
+export default function AdminDashboard({ onLogout }) {
   const [active, setActive] = useState('Overview');
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -49,7 +49,7 @@ export default function AdminDashboard() {
         <header className="admin-topbar">
           <button className="admin-mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">☰</button>
           <div className="admin-breadcrumb">Workspace <span>/</span> <strong>{active}</strong></div>
-          <div className="admin-top-actions"><a href="https://ak1157023-tech.github.io/the-beauty-corner/" target="_blank" rel="noreferrer">View storefront ↗</a><span className="admin-top-avatar">A</span></div>
+          <div className="admin-top-actions"><a href="https://ak1157023-tech.github.io/the-beauty-corner/" target="_blank" rel="noreferrer">View storefront ↗</a><button className="admin-logout-btn" onClick={onLogout}>Sign out</button><span className="admin-top-avatar">A</span></div>
         </header>
 
         <div className="admin-content">
