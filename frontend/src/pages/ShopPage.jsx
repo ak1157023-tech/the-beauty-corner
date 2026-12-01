@@ -18,7 +18,7 @@ export default function ShopPage() {
   const catalog = useQuery({
     queryKey: ['products', search, category, sort, page],
     queryFn: () => apiGet('/catalog/products?' + params.toString()),
-    keepPreviousData: true,
+    placeholderData: (previousData) => previousData,
   });
 
   useDocumentMeta({
