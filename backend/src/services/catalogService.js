@@ -131,6 +131,35 @@ export async function getProducts({ query = '', category = '', sort = 'newest', 
   };
 }
 
+export async function getProductBySlug(slug) {
+  const row = await db('products as p')
+    .join('categories as c', 'c.id', 'p.category_id')
+    .leftJoin('categories as sc', 'sc.id', 'p.subcategory_id')
+    .where({ 'p.slug': String(slug), 'p.status': 'active' })
+    .select('p.*', 'c.name as department_name', 'c.slug as department_slug', 'sc.name as subcategory_name', 'sc.slug as subcategory_slug')
+    .first();
+  if (!row) return null;
+  const card = (await hydrateCards([row]))[0];
+  const variants = await db('product_variants as v')
+    .leftJoin('inventory as i', 'i.variant_id', 'v.id')
+    .where({ 'v.product_id': row.id, 'v.is_active': true })
+    .select('v.id', 'v.sku', 'v.attributes', 'v.price_override_minor', 'i.quantity_on_hand', 'i.reserved');
+  return {
+    ...card,
+    description: row.description,
+    brand: row.brand,
+    variants: variants.map((variant) => ({
+      id: variant.id,
+      sku: variant.sku,
+      attributes: variant.attributes,
+      priceOverride: variant.price_override_minor,
+      quantityOnHand: Number(variant.quantity_on_hand || 0),
+      reserved: Number(variant.reserved || 0),
+      available: Math.max(0, Number(variant.quantity_on_hand || 0) - Number(variant.reserved || 0)),
+    })),
+  };
+}
+
 export async function getCategoryTree() {
   const rows = await db('categories')
     .where({ is_active: true })

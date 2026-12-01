@@ -1,5 +1,5 @@
-import { asyncHandler } from '../middleware/errorHandler.js';
-import { getCategoryTree, getHomeCollections, getProducts, getPublicSettings } from '../services/catalogService.js';
+import { asyncHandler, HttpError } from '../middleware/errorHandler.js';
+import { getCategoryTree, getHomeCollections, getProductBySlug, getProducts, getPublicSettings } from '../services/catalogService.js';
 
 const cache = (res) => res.set('Cache-Control', 'public, max-age=60');
 
@@ -20,6 +20,12 @@ export const productList = asyncHandler(async (req, res) => {
     limit: req.query.limit,
   });
   cache(res).json(result);
+});
+
+export const productDetails = asyncHandler(async (req, res) => {
+  const product = await getProductBySlug(req.params.slug);
+  if (!product) throw new HttpError(404, 'PRODUCT_NOT_FOUND', 'This product is not available.');
+  cache(res).json({ product });
 });
 
 export const publicSettings = asyncHandler(async (req, res) => {
