@@ -3,11 +3,14 @@ import ImagePlaceholder from '../ui/ImagePlaceholder.jsx';
 import PriceTag from './PriceTag.jsx';
 import { discountPercent } from '../../utils/format.js';
 import styles from './ProductCard.module.css';
+import { useOptionalCart } from '../../context/CartContext.jsx';
 
 const MAX_SWATCHES = 4;
 
 export default function ProductCard({ product, symbol = '৳' }) {
   const { slug, name, images = [], regularPrice, salePrice, isNewArrival, inStock, colors = [] } = product;
+  const { wishlist, toggleWishlist } = useOptionalCart();
+  const isSaved = wishlist.some((item) => item.id === product.id);
   const href = `/product/${slug}`;
   const percent = discountPercent(regularPrice, salePrice);
   const [primary, secondary] = images;
@@ -41,6 +44,7 @@ export default function ProductCard({ product, symbol = '৳' }) {
         {badge && <span className={`${styles.badge} ${badge.light ? styles.badgeLight : ''}`}>{badge.text}</span>}
       </Link>
 
+      <button type="button" className={styles.wishlistButton} aria-label={isSaved ? 'Remove from wishlist' : 'Add to wishlist'} aria-pressed={isSaved} onClick={() => toggleWishlist(product)}>{isSaved ? '♥' : '♡'}</button>
       <div className={styles.info}>
         <h3 className={styles.name}>
           <Link to={href}>{name}</Link>
