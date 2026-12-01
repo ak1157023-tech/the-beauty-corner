@@ -12,6 +12,7 @@ async function request(path, options = {}) {
   let response;
   try {
     response = await fetch(`${API_URL}/api/v1${path}`, {
+      credentials: 'include',
       ...options,
       headers: { Accept: 'application/json', ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers },
     });
