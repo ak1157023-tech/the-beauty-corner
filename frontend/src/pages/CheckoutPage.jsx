@@ -16,7 +16,7 @@ export default function CheckoutPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [order, setOrder] = useState(null);
-  const cityIsDhaka = /dhaka/i.test(form.city.trim());
+  const cityIsDhaka = /dhaka|ঢাকা/i.test(form.city.trim());
   const deliveryFee = form.city.trim() ? (cityIsDhaka ? 70 : 130) : 0;
   useDocumentMeta({ title: 'Checkout' });
 
