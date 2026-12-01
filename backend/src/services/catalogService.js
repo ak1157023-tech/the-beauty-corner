@@ -94,6 +94,43 @@ export async function getHomeCollections() {
   return { newArrivals, bestSellers, featured };
 }
 
+export async function getProducts({ query = '', category = '', sort = 'newest', page = 1, limit = 24 } = {}) {
+  const safePage = Math.max(1, Math.floor(Number(page) || 1));
+  const safeLimit = Math.min(48, Math.max(1, Math.floor(Number(limit) || 24)));
+  const search = String(query).trim().slice(0, 100);
+  const categorySlug = String(category).trim().slice(0, 80);
+  const filtered = db('products as p')
+    .join('categories as c', 'c.id', 'p.category_id')
+    .leftJoin('categories as sc', 'sc.id', 'p.subcategory_id')
+    .where('p.status', 'active');
+  if (search) {
+    filtered.where((q) => q.whereILike('p.name', `%${search}%`)
+      .orWhereILike('p.description', `%${search}%`)
+      .orWhereILike('p.brand', `%${search}%`));
+  }
+  if (categorySlug) {
+    filtered.where((q) => q.where('c.slug', categorySlug).orWhere('sc.slug', categorySlug));
+  }
+  const totalRow = await filtered.clone().countDistinct({ total: 'p.id' }).first();
+  const order = sort === 'price-asc'
+    ? [{ column: 'p.regular_price_minor', order: 'asc' }, { column: 'p.created_at', order: 'desc' }]
+    : sort === 'price-desc'
+      ? [{ column: 'p.regular_price_minor', order: 'desc' }, { column: 'p.created_at', order: 'desc' }]
+      : sort === 'popular'
+        ? [{ column: 'p.sales_count', order: 'desc' }, { column: 'p.created_at', order: 'desc' }]
+        : [{ column: 'p.created_at', order: 'desc' }];
+  const rows = await filtered.clone()
+    .select(CARD_COLUMNS)
+    .orderBy(order)
+    .limit(safeLimit)
+    .offset((safePage - 1) * safeLimit);
+  const total = Number(totalRow?.total || 0);
+  return {
+    products: await hydrateCards(rows),
+    pagination: { page: safePage, limit: safeLimit, total, pages: Math.ceil(total / safeLimit) },
+  };
+}
+
 export async function getCategoryTree() {
   const rows = await db('categories')
     .where({ is_active: true })
