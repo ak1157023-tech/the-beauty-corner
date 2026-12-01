@@ -7,7 +7,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { formatPrice } from '../utils/format.js';
 import './StoreFlow.css';
 
-const initial = { customerName: '', phone: '', email: '', address: '', city: '', area: '', note: '', paymentMethod: 'cod' };
+const initial = { customerName: '', phone: '', email: '', address: '', city: '', area: '', note: '', couponCode: '', paymentMethod: 'cod' };
 
 export default function CheckoutPage() {
   const { items, subtotal, clearCart } = useCart();
@@ -40,7 +40,7 @@ export default function CheckoutPage() {
     <p className="store-eyebrow">THE BEAUTY CORNER</p><h1>Thank you for your order</h1>
     <p>Your order number is <strong>{order.orderNumber}</strong>.</p>
     <p>Status: <strong>{order.status}</strong> · Payment: <strong>{order.paymentStatus}</strong></p>
-    <p>Total: <strong>{formatPrice(Math.round(order.total * 100), settings.currency.symbol)}</strong></p>
+    <p>Subtotal: <strong>{formatPrice(Math.round(order.subtotal * 100), settings.currency.symbol)}</strong></p><p>Delivery: <strong>{formatPrice(Math.round(order.deliveryFee * 100), settings.currency.symbol)}</strong></p>{order.discount>0&&<p>Discount{order.couponCode?' ('+order.couponCode+')':''}: <strong>−{formatPrice(Math.round(order.discount * 100), settings.currency.symbol)}</strong></p>}<p>Total: <strong>{formatPrice(Math.round(order.total * 100), settings.currency.symbol)}</strong></p>
     {form.paymentMethod !== 'cod' && <p className="store-payment-note">Your {form.paymentMethod} payment is still pending verification. No payment has been collected automatically. Our team will contact you to confirm payment details.</p>}
     <Link className="store-primary-button" to={'/order-tracking'}>Track your order</Link>
   </div></section>;
@@ -57,6 +57,9 @@ export default function CheckoutPage() {
       <label className="store-field">Full address<textarea required rows="3" autoComplete="street-address" value={form.address} onChange={(e) => setForm({...form,address:e.target.value})}/></label>
       <div className="checkout-two"><label className="store-field">City / District<input required value={form.city} onChange={(e) => setForm({...form,city:e.target.value})}/></label><label className="store-field">Area (optional)<input value={form.area} onChange={(e) => setForm({...form,area:e.target.value})}/></label></div>
       <label className="store-field">Order note (optional)<textarea rows="2" value={form.note} onChange={(e) => setForm({...form,note:e.target.value})}/></label>
+      <h2>Discount coupon</h2>
+      <label className="store-field">Coupon code (optional)<input autoComplete="off" value={form.couponCode} onChange={(e)=>setForm({...form,couponCode:e.target.value.toUpperCase()})} placeholder="Enter coupon code"/></label>
+      <p className="account-muted">Your coupon will be validated when you place the order.</p>
       <h2>Payment method</h2>
       <label className="store-radio"><input type="radio" name="paymentMethod" value="cod" checked={form.paymentMethod==='cod'} onChange={(e)=>setForm({...form,paymentMethod:e.target.value})}/> Cash on Delivery</label>
       <label className="store-radio"><input type="radio" name="paymentMethod" value="bkash" checked={form.paymentMethod==='bkash'} onChange={(e)=>setForm({...form,paymentMethod:e.target.value})}/> bKash (payment verification pending)</label>
