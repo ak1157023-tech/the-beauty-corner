@@ -7,7 +7,7 @@ const schema = z.object({
   DATABASE_URL: z.string().min(1).optional(),
   CORS_ORIGINS: z.string().default('http://localhost:5173'),
   ACCESS_TOKEN_SECRET: z.string().min(32).optional(),
-  ADMIN_SETUP_TOKEN: z.string().min(24).optional(),
+  ADMIN_SETUP_ENABLED: z.enum(['true', 'false']).default('false'),
   COOKIE_SAME_SITE: z.enum(['strict', 'lax', 'none']).default('lax'),
 });
 const parsed = schema.safeParse(process.env);
@@ -23,12 +23,9 @@ if (parsed.data.NODE_ENV === 'production') {
     console.error('Missing production environment variables:', missing.join(', '));
     process.exit(1);
   }
-  if (parsed.data.COOKIE_SAME_SITE === 'none' && parsed.data.NODE_ENV !== 'production') {
-    console.error('SameSite=None cookies require HTTPS.');
-    process.exit(1);
-  }
 }
 export const env = {
   ...parsed.data,
+  ADMIN_SETUP_ENABLED: parsed.data.ADMIN_SETUP_ENABLED === 'true',
   corsOrigins: parsed.data.CORS_ORIGINS.split(',').map((origin) => origin.trim().replace(/\/$/, '')).filter(Boolean),
 };
