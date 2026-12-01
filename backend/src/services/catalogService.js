@@ -94,7 +94,7 @@ export async function getHomeCollections() {
   return { newArrivals, bestSellers, featured };
 }
 
-export async function getProducts({ query = '', category = '', sort = 'newest', page = 1, limit = 24 } = {}) {
+export async function getProducts({ query = '', category = '', collection = '', sort = 'newest', page = 1, limit = 24 } = {}) {
   const safePage = Math.max(1, Math.floor(Number(page) || 1));
   const safeLimit = Math.min(48, Math.max(1, Math.floor(Number(limit) || 24)));
   const search = String(query).trim().slice(0, 100);
@@ -111,6 +111,8 @@ export async function getProducts({ query = '', category = '', sort = 'newest', 
   if (categorySlug) {
     filtered.where((q) => q.where('c.slug', categorySlug).orWhere('sc.slug', categorySlug));
   }
+  if (collection === 'new-arrivals') filtered.where('p.is_new_arrival', true);
+  if (collection === 'best-sellers') filtered.where('p.is_best_seller', true);
   const totalRow = await filtered.clone().countDistinct({ total: 'p.id' }).first();
   const order = sort === 'price-asc'
     ? [{ column: 'p.regular_price_minor', order: 'asc' }, { column: 'p.created_at', order: 'desc' }]
