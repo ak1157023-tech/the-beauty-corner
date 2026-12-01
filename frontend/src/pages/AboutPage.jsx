@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import './StoreFlow.css';
+import './AboutContact.css';
 
 export default function AboutPage() {
   useDocumentMeta({ title: 'About us', description: 'Discover The Beauty Corner: fashion, beauty and jewellery for everyday style.' });
