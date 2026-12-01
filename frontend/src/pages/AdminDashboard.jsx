@@ -1,78 +1,34 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import './AdminDashboard.css';
 
-const menu = [
-  { group: 'STORE', items: [['Overview', '▦'], ['Products', '◇'], ['Categories', '▤'], ['Orders', '▣'], ['Customers', '♙']] },
-  { group: 'MANAGEMENT', items: [['Homepage editor', '▧'], ['Coupons', '％'], ['Reviews', '☆'], ['Newsletter', '✉']] },
-  { group: 'SETTINGS', items: [['Store settings', '⚙'], ['Admin profile', '♙']] },
-];
-
-const stats = [
-  { label: 'Total sales', value: '৳ 0.00', change: 'Connect backend to view sales', icon: '↗' },
-  { label: 'Orders', value: '—', change: 'Order data not connected', icon: '▣' },
-  { label: 'Products', value: '—', change: 'Product data not connected', icon: '◇' },
-  { label: 'Customers', value: '—', change: 'Customer data not connected', icon: '♙' },
-];
-
-export default function AdminDashboard({ onLogout }) {
-  const [active, setActive] = useState('Overview');
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  return (
-    <div className="admin-shell">
-      <aside className={`admin-sidebar ${menuOpen ? 'is-open' : ''}`}>
-        <a className="admin-brand" href="#/">
-          <span className="admin-brand-mark">B</span>
-          <span><strong>THE BEAUTY CORNER</strong><small>STORE ADMINISTRATION</small></span>
-        </a>
-        <div className="admin-store-chip"><span className="admin-status-dot" /> Store workspace <span className="admin-chevron">⌄</span></div>
-        <nav className="admin-nav" aria-label="Admin navigation">
-          {menu.map((section) => (
-            <div className="admin-nav-section" key={section.group}>
-              <p>{section.group}</p>
-              {section.items.map(([label, icon]) => (
-                <button key={label} className={active === label ? 'active' : ''} onClick={() => { setActive(label); setMenuOpen(false); }}>
-                  <span className="admin-nav-icon">{icon}</span>{label}
-                  {label === 'Orders' && <span className="admin-nav-count">0</span>}
-                </button>
-              ))}
-            </div>
-          ))}
-        </nav>
-        <div className="admin-sidebar-bottom">
-          <div className="admin-help-card"><span>Need a hand?</span><p>Help and support for your store.</p><a href="https://wa.me/8801324581626" target="_blank" rel="noreferrer">Contact support ↗</a></div>
-          <div className="admin-user"><span className="admin-avatar">A</span><span><strong>Store Admin</strong><small>Administrator</small></span><span className="admin-more">···</span></div>
-        </div>
-      </aside>
-
-      <main className="admin-main">
-        <header className="admin-topbar">
-          <button className="admin-mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">☰</button>
-          <div className="admin-breadcrumb">Workspace <span>/</span> <strong>{active}</strong></div>
-          <div className="admin-top-actions"><a href="https://ak1157023-tech.github.io/the-beauty-corner/" target="_blank" rel="noreferrer">View storefront ↗</a><button className="admin-logout-btn" onClick={onLogout}>Sign out</button><span className="admin-top-avatar">A</span></div>
-        </header>
-
-        <div className="admin-content">
-          <div className="admin-welcome">
-            <div><p className="admin-eyebrow">TUESDAY, DECEMBER 1, 2026</p><h1>{active === 'Overview' ? 'Good morning' : active}</h1><p className="admin-subtitle">{active === 'Overview' ? 'Here’s what’s happening with your store today.' : `Manage your store’s ${active.toLowerCase()} from here.`}</p></div>
-            <button className="admin-primary-btn" onClick={() => setActive('Products')}>＋ Add product</button>
-          </div>
-
-          <div className="admin-preview-notice"><span>i</span><div><strong>Dashboard preview — backend not connected</strong><p>This is the first UI stage. Live orders, sales, products and secure admin login will be enabled after the backend and database are connected.</p></div></div>
-
-          <section className="admin-stat-grid" aria-label="Store statistics">
-            {stats.map((stat) => <article className="admin-stat-card" key={stat.label}><div className="admin-stat-top"><span>{stat.label}</span><i>{stat.icon}</i></div><strong>{stat.value}</strong><small>{stat.change}</small></article>)}
-          </section>
-
-          <div className="admin-dashboard-grid">
-            <section className="admin-panel admin-sales-panel"><div className="admin-panel-heading"><div><h2>Sales overview</h2><p>Your store performance at a glance</p></div><span className="admin-period">Last 7 days⌄</span></div><div className="admin-chart-empty"><div className="admin-chart-icon">⌁</div><strong>Sales data will appear here</strong><p>Connect your store database to see sales trends and revenue.</p></div></section>
-            <section className="admin-panel"><div className="admin-panel-heading"><div><h2>Quick actions</h2><p>Common store tasks</p></div></div><div className="admin-quick-actions">{[['＋','Add a product','Products'],['▣','Manage orders','Orders'],['▧','Edit homepage','Homepage editor'],['⚙','Store settings','Store settings']].map(([icon,label,target])=><button key={label} onClick={()=>setActive(target)}><span>{icon}</span>{label}<b>→</b></button>)}</div></section>
-          </div>
-
-          <section className="admin-panel admin-recent-panel"><div className="admin-panel-heading"><div><h2>Recent orders</h2><p>Keep track of your latest customer orders</p></div><button className="admin-text-btn" onClick={()=>setActive('Orders')}>View all orders →</button></div><div className="admin-empty-orders"><span>▣</span><strong>No orders to show yet</strong><p>New customer orders will appear here when your backend is connected.</p></div></section>
-          <footer className="admin-footer">THE BEAUTY CORNER <span>Admin workspace · Preview build</span></footer>
-        </div>
-      </main>
-    </div>
-  );
+const API=(import.meta.env.VITE_API_URL||'https://the-beauty-corner-api.onrender.com/api/v1').replace(/\/$/,'');
+const nav=[['Overview','Overview'],['Products','Products'],['Categories','Categories'],['Orders','Orders'],['Customers','Customers'],['Coupons','Coupons'],['Reviews','Reviews'],['Store settings','Settings']];
+const money=n=>'৳ '+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
+export default function AdminDashboard({accessToken,onLogout}){
+ const [active,setActive]=useState('Overview'),[data,setData]=useState([]),[stats,setStats]=useState({}),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const [form,setForm]=useState({name:'',sku:'',categoryId:'',price:'',stock:'',description:'',image:'',status:'active'});
+ const [category,setCategory]=useState({name:'',parentId:''});
+ const [settings,setSettings]=useState({});
+ const request=useCallback(async(path,options={})=>{const r=await fetch(API+path,{...options,credentials:'include',headers:{'Content-Type':'application/json',Authorization:'Bearer '+accessToken,...options.headers}});if(r.status===204)return null;const body=await r.json().catch(()=>({}));if(!r.ok)throw new Error(body.error?.message||'Request failed');return body;},[accessToken]);
+ const load=useCallback(async()=>{setBusy(true);setError('');try{let p;if(active==='Overview'){p=await request('/admin/stats');setStats(p.stats);const o=await request('/admin/orders');setData(o.orders.slice(0,6));}else if(active==='Products'){p=await request('/admin/products');setData(p.products);}else if(active==='Categories'){p=await request('/admin/categories');setData(p.categories);}else if(active==='Orders'){p=await request('/admin/orders');setData(p.orders);}else if(active==='Customers'){p=await request('/admin/customers');setData(p.customers);}else if(active==='Coupons'){p=await request('/admin/coupons');setData(p.coupons);}else if(active==='Reviews'){p=await request('/admin/reviews');setData(p.reviews);}else if(active==='Settings'){p=await request('/admin/settings');const obj={};p.settings.forEach(x=>obj[x.key]=typeof x.value==='string'?x.value:JSON.stringify(x.value));setSettings(obj);setData(p.settings);}}catch(e){setError(e.message);}finally{setBusy(false);}},[active,request]);
+ useEffect(()=>{load();},[load]);
+ async function saveProduct(e){e.preventDefault();try{setBusy(true);await request('/admin/products',{method:'POST',body:JSON.stringify({name:form.name,sku:form.sku||undefined,categoryId:Number(form.categoryId),price:Number(form.price),stock:Number(form.stock),description:form.description,images:form.image?[form.image]:[],status:form.status})});setForm({name:'',sku:'',categoryId:'',price:'',stock:'',description:'',image:'',status:'active'});setNotice('Product saved successfully');await load();}catch(e){setError(e.message);}finally{setBusy(false);}}
+ async function saveCat(e){e.preventDefault();try{await request('/admin/categories',{method:'POST',body:JSON.stringify({name:category.name,parentId:category.parentId||null})});setCategory({name:'',parentId:''});setNotice('Category saved');await load();}catch(e){setError(e.message);}}
+ async function delProduct(id){if(!confirm('Delete this product?'))return;try{await request('/admin/products/'+id,{method:'DELETE'});await load();}catch(e){setError(e.message);}}
+ async function delCat(id){if(!confirm('Delete this category?'))return;try{await request('/admin/categories/'+id,{method:'DELETE'});await load();}catch(e){setError(e.message);}}
+ async function changeOrder(id,status){try{await request('/admin/orders/'+id,{method:'PATCH',body:JSON.stringify({status})});await load();}catch(e){setError(e.message);}}
+ async function review(id,status){try{await request('/admin/reviews/'+id,{method:'PATCH',body:JSON.stringify({status})});await load();}catch(e){setError(e.message);}}
+ async function saveSettings(e){e.preventDefault();try{const values={};Object.entries(settings).forEach(([k,v])=>{try{values[k]=JSON.parse(v)}catch{values[k]=v}});await request('/admin/settings',{method:'PATCH',body:JSON.stringify({settings:values})});setNotice('Settings saved');await load();}catch(e){setError(e.message);}}
+ const title=active==='Overview'?'Good morning':active;
+ return <div className="admin-shell"><aside className="admin-sidebar"><a className="admin-brand" href="#"><span className="admin-brand-mark">B</span><span><strong>THE BEAUTY CORNER</strong><small>STORE ADMINISTRATION</small></span></a><div className="admin-store-chip"><span className="admin-status-dot"/> Store workspace</div><nav className="admin-nav">{nav.map(([label])=><div className="admin-nav-section" key={label}><button className={active===label?'active':''} onClick={()=>setActive(label)}>{label}</button></div>)}</nav><div className="admin-sidebar-bottom"><div className="admin-help-card"><span>Need a hand?</span><p>Help and support for your store.</p><a href="https://wa.me/8801324581626" target="_blank" rel="noreferrer">Contact support ↗</a></div><div className="admin-user"><span className="admin-avatar">A</span><span><strong>Store Admin</strong><small>Administrator</small></span></div></div></aside><main className="admin-main"><header className="admin-topbar"><div className="admin-breadcrumb">Workspace <span>/</span> <strong>{active}</strong></div><div className="admin-top-actions"><a href="https://ak1157023-tech.github.io/the-beauty-corner/" target="_blank" rel="noreferrer">View storefront ↗</a><button className="admin-logout-btn" onClick={onLogout}>Sign out</button></div></header><div className="admin-content"><div className="admin-welcome"><div><p className="admin-eyebrow">THE BEAUTY CORNER · STORE ADMIN</p><h1>{title}</h1><p className="admin-subtitle">Manage your store from one place.</p></div><button className="admin-primary-btn" onClick={()=>setActive('Products')}>＋ Add product</button></div>{error&&<div className="admin-preview-notice"><strong>{error}</strong></div>}{notice&&<div className="admin-preview-notice"><strong>{notice}</strong></div>}{busy&&<p>Loading…</p>}
+ {active==='Overview'&&<><section className="admin-stat-grid">{[['Sales',money(stats.revenue)],['Orders',stats.orders||0],['Products',stats.products||0],['Customers',stats.customers||0]].map(([k,v])=><article className="admin-stat-card" key={k}><div className="admin-stat-top">{k}</div><strong>{v}</strong><small>{k==='Orders'?stats.pendingOrders+' pending':''}</small></article>)}</section><section className="admin-panel"><div className="admin-panel-heading"><h2>Recent orders</h2><button className="admin-text-btn" onClick={()=>setActive('Orders')}>View all →</button></div><DataTable rows={data} cols={['order_number','customer_name','customer_phone','status','total_minor']} /></section></>}
+ {active==='Products'&&<><section className="admin-panel"><h2>Add a product</h2><form className="admin-form" onSubmit={saveProduct}>{[['name','Product name','text'],['sku','SKU (optional)','text'],['price','Price (BDT)','number'],['stock','Stock quantity','number'],['image','Image URL','url']].map(([k,l,t])=><label key={k}>{l}<input required={k==='name'||k==='price'} type={t} value={form[k]} onChange={e=>setForm({...form,[k]:e.target.value})}/></label>)}<label>Category<select required value={form.categoryId} onChange={e=>setForm({...form,categoryId:e.target.value})}><option value="">Choose category</option>{data.filter(x=>x.parent_id==null).map(c=><option value={c.id} key={c.id}>{c.name}</option>)}</select></label><label>Description<textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label><button className="admin-primary-btn" disabled={busy}>Save product</button></form></section><section className="admin-panel"><h2>Products</h2><DataTable rows={data} cols={['name','sku','category_name','regular_price','status']} action={p=><button onClick={()=>delProduct(p.id)}>Delete</button>}/></section></>}
+ {active==='Categories'&&<><section className="admin-panel"><h2>Add category</h2><form className="admin-form" onSubmit={saveCat}><label>Category name<input required value={category.name} onChange={e=>setCategory({...category,name:e.target.value})}/></label><label>Parent category (optional)<select value={category.parentId} onChange={e=>setCategory({...category,parentId:e.target.value})}><option value="">Main category</option>{data.filter(x=>x.parent_id==null).map(c=><option value={c.id} key={c.id}>{c.name}</option>)}</select></label><button className="admin-primary-btn">Save category</button></form></section><section className="admin-panel"><h2>All categories</h2><DataTable rows={data} cols={['name','slug','parent_id','is_active']} action={c=><button onClick={()=>delCat(c.id)}>Delete</button>}/></section></>}
+ {active==='Orders'&&<section className="admin-panel"><h2>Customer orders</h2><DataTable rows={data} cols={['order_number','customer_name','customer_phone','total_minor','payment_method','status']} action={o=><select value={o.status} onChange={e=>changeOrder(o.id,e.target.value)}>{['pending','confirmed','processing','shipped','delivered','cancelled'].map(s=><option key={s}>{s}</option>)}</select>}/></section>}
+ {active==='Customers'&&<section className="admin-panel"><h2>Customers</h2><DataTable rows={data} cols={['full_name','phone','email','created_at']}/></section>}
+ {active==='Coupons'&&<section className="admin-panel"><h2>Coupons</h2><DataTable rows={data} cols={['code','discount_type','discount_value','used_count','is_active']}/></section>}
+ {active==='Reviews'&&<section className="admin-panel"><h2>Product reviews</h2><DataTable rows={data} cols={['product_name','customer_name','rating','review_text','status']} action={r=><select value={r.status} onChange={e=>review(r.id,e.target.value)}>{['pending','approved','rejected'].map(s=><option key={s}>{s}</option>)}</select>}/></section>}
+ {active==='Settings'&&<section className="admin-panel"><h2>Store settings (JSON values)</h2><form className="admin-form" onSubmit={saveSettings}>{Object.entries(settings).map(([k,v])=><label key={k}>{k}<textarea value={v} onChange={e=>setSettings({...settings,[k]:e.target.value})}/></label>)}<button className="admin-primary-btn">Save settings</button></form></section>}
+ <footer className="admin-footer">THE BEAUTY CORNER <span>Admin workspace</span></footer></div></main></div>;
 }
+function DataTable({rows,cols,action}){if(!rows?.length)return <p>No records yet.</p>;return <div style={{overflowX:'auto'}}><table style={{width:'100%',borderCollapse:'collapse',fontSize:12}}><thead><tr>{cols.map(c=><th key={c} style={{textAlign:'left',padding:10,borderBottom:'1px solid #eee'}}>{c.replaceAll('_',' ')}</th>)}{action&&<th>Action</th>}</tr></thead><tbody>{rows.map((r,i)=><tr key={r.id||i}>{cols.map(c=><td key={c} style={{padding:10,borderBottom:'1px solid #eee'}}>{c==='regular_price'?money(r[c]):c==='total_minor'?money(Number(r[c])/100):String(r[c]??'—')}</td>)}{action&&<td>{action(r)}</td>}</tr>)}</tbody></table></div>}
