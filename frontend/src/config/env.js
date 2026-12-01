@@ -1,8 +1,7 @@
 // Only non-secret values live here: everything in the frontend is visible to visitors.
-const apiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '');
+const apiUrl = (import.meta.env.VITE_API_URL || 'https://the-beauty-corner-api.onrender.com').trim().replace(/\/$/, '');
 
 export const API_URL = apiUrl;
 
-// With no API address configured, the site shows clearly labelled sample products
-// so the design can be reviewed before the backend is connected.
+// The public storefront reads live catalog data from the deployed API.
 export const IS_PREVIEW = apiUrl === '';
