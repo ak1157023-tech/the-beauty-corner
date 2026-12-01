@@ -102,26 +102,52 @@ export const adminReviews=asyncHandler(async(_req,res)=>res.json({reviews:await 
 export const updateReview=asyncHandler(async(req,res)=>{const status=String(req.body.status||'');if(!['approved','rejected','pending'].includes(status))throw new HttpError(400,'INVALID_STATUS','Invalid review status.');const [review]=await db('product_reviews').where({id:Number(req.params.id)}).update({status,updated_at:db.fn.now()}).returning('*');if(!review)throw new HttpError(404,'NOT_FOUND','Review not found.');res.json({review});});
 
 export const createOrder=asyncHandler(async(req,res)=>{
- const b=req.body||{},items=Array.isArray(b.items)?b.items:[];if(!items.length||items.length>30)throw new HttpError(400,'INVALID_ITEMS','Add between 1 and 30 products.');
+ const b=req.body||{},items=Array.isArray(b.items)?b.items:[];
+ if(!items.length||items.length>30)throw new HttpError(400,'INVALID_ITEMS','Add between 1 and 30 products.');
  if(!b.customerName||!b.phone||!b.address||!b.city||!['cod','bkash','nagad'].includes(b.paymentMethod))throw new HttpError(400,'INVALID_ORDER','Name, phone, address, city and payment method are required.');
  const order=await db.transaction(async trx=>{
   let subtotal=0;const snapshot=[];
-  for(const item of items){const p=await trx('products').where({id:Number(item.productId),status:'active'}).first();if(!p)throw new HttpError(400,'PRODUCT_UNAVAILABLE','A selected product is unavailable.');
-   const variant=await trx('product_variants').where({id:Number(item.variantId),product_id:p.id,is_active:true}).first();if(!variant)throw new HttpError(400,'INVALID_VARIANT','A selected product option is unavailable.');
-   const inv=await trx('inventory').where({variant_id:variant.id}).forUpdate().first();const qty=Math.max(1,Math.min(20,Number(item.quantity)||1));if(!inv||inv.quantity_on_hand-inv.reserved<qty)throw new HttpError(409,'OUT_OF_STOCK',p.name+' is out of stock.');
-   const price=variant.price_override_minor??p.sale_price_minor??p.regular_price_minor;subtotal+=price*qty;snapshot.push({productId:p.id,variantId:variant.id,name:p.name,sku:variant.sku,attributes:variant.attributes,unitPrice:price/100,quantity:qty,image:(await trx('product_images').where({product_id:p.id}).orderBy('sort_order').first())?.url||null});
+  for(const item of items){
+   const p=await trx('products').where({id:Number(item.productId),status:'active'}).first();
+   if(!p)throw new HttpError(400,'PRODUCT_UNAVAILABLE','A selected product is unavailable.');
+   const variant=await trx('product_variants').where({id:Number(item.variantId),product_id:p.id,is_active:true}).first();
+   if(!variant)throw new HttpError(400,'INVALID_VARIANT','A selected product option is unavailable.');
+   const inv=await trx('inventory').where({variant_id:variant.id}).forUpdate().first();
+   const qty=Math.max(1,Math.min(20,Number(item.quantity)||1));
+   if(!inv||inv.quantity_on_hand-inv.reserved<qty)throw new HttpError(409,'OUT_OF_STOCK',p.name+' is out of stock.');
+   const price=variant.price_override_minor??p.sale_price_minor??p.regular_price_minor;
+   subtotal+=price*qty;
+   snapshot.push({productId:p.id,variantId:variant.id,name:p.name,sku:variant.sku,attributes:variant.attributes,unitPrice:price/100,quantity:qty,image:(await trx('product_images').where({product_id:p.id}).orderBy('sort_order').first())?.url||null});
    await trx('inventory').where({variant_id:variant.id}).update({reserved:inv.reserved+qty,updated_at:trx.fn.now()});
   }
-  const deliverySetting=(await trx('store_settings').where({key:'delivery.fee'}).first())?.value;const delivery=Math.max(0,Math.round(Number(deliverySetting?.amount)||0))*100;
+  const deliverySetting=(await trx('store_settings').where({key:'delivery.fee'}).first())?.value;
+  const delivery=Math.max(0,Math.round(Number(deliverySetting?.amount)||0))*100;
+  let discount=0;let couponCode=null;
+  const requestedCode=String(b.couponCode||'').trim().toUpperCase();
+  if(requestedCode){
+   const coupon=await trx('coupons').where({code:requestedCode}).forUpdate().first();
+   const now=Date.now();
+   if(!coupon||!coupon.is_active)throw new HttpError(400,'INVALID_COUPON','This coupon code is not valid.');
+   if(coupon.starts_at&&new Date(coupon.starts_at).getTime()>now)throw new HttpError(400,'COUPON_NOT_STARTED','This coupon is not active yet.');
+   if(coupon.expires_at&&new Date(coupon.expires_at).getTime()<now)throw new HttpError(400,'COUPON_EXPIRED','This coupon has expired.');
+   if(coupon.usage_limit!==null&&coupon.used_count>=coupon.usage_limit)throw new HttpError(400,'COUPON_LIMIT_REACHED','This coupon has reached its usage limit.');
+   if(subtotal<coupon.min_order_minor)throw new HttpError(400,'COUPON_MINIMUM_NOT_MET','Your order does not meet the minimum amount for this coupon.');
+   discount=coupon.discount_type==='percentage'?Math.round(subtotal*coupon.discount_value/100):coupon.discount_value;
+   if(coupon.max_discount_minor!==null)discount=Math.min(discount,coupon.max_discount_minor);
+   discount=Math.min(subtotal,Math.max(0,discount));
+   couponCode=coupon.code;
+   await trx('coupons').where({id:coupon.id}).update({used_count:coupon.used_count+1,updated_at:trx.fn.now()});
+  }
   const customerPhone=String(b.phone).replace(/\s+/g,'');
   let customer=await trx('customers').where({phone:customerPhone}).first();
-  if(customer) await trx('customers').where({id:customer.id}).update({full_name:b.customerName,email:b.email||null,updated_at:trx.fn.now()});
+  if(customer)await trx('customers').where({id:customer.id}).update({full_name:b.customerName,email:b.email||null,updated_at:trx.fn.now()});
   else [customer]=await trx('customers').insert({full_name:b.customerName,email:b.email||null,phone:customerPhone}).returning('*');
   const number='TBC-'+Date.now().toString(36).toUpperCase();
-  const [created]=await trx('orders').insert({order_number:number,customer_id:customer.id,customer_name:b.customerName,customer_email:b.email||null,customer_phone:customerPhone,shipping_address:b.address,shipping_city:b.city,shipping_area:b.area||null,customer_note:b.note||null,payment_method:b.paymentMethod,payment_status:'pending',status:'pending',subtotal_minor:subtotal,delivery_fee_minor:delivery,discount_minor:0,total_minor:subtotal+delivery,items_snapshot:JSON.stringify(snapshot)}).returning('*');
+  const [created]=await trx('orders').insert({order_number:number,customer_id:customer.id,customer_name:b.customerName,customer_email:b.email||null,customer_phone:customerPhone,shipping_address:b.address,shipping_city:b.city,shipping_area:b.area||null,customer_note:b.note||null,payment_method:b.paymentMethod,payment_status:'pending',status:'pending',subtotal_minor:subtotal,delivery_fee_minor:delivery,discount_minor:discount,coupon_code:couponCode,total_minor:subtotal+delivery-discount,items_snapshot:JSON.stringify(snapshot)}).returning('*');
   await trx('order_status_history').insert({order_id:created.id,status:'pending',note:'Order placed by customer'});
   return created;
  });
- res.status(201).json({order:{orderNumber:order.order_number,status:order.status,total:order.total_minor/100,paymentStatus:order.payment_status}});
+ res.status(201).json({order:{orderNumber:order.order_number,status:order.status,total:order.total_minor/100,subtotal:order.subtotal_minor/100,deliveryFee:order.delivery_fee_minor/100,discount:order.discount_minor/100,couponCode:order.coupon_code,paymentStatus:order.payment_status}});
 });
+
 export const trackOrder=asyncHandler(async(req,res)=>{const phone=String(req.query.phone||''),number=String(req.query.order||'');if(!phone||!number)throw new HttpError(400,'TRACK_FIELDS_REQUIRED','Order number and phone are required.');const order=await db('orders').where({order_number:number,customer_phone:phone.replace(/\s+/g,'')}).first();if(!order)throw new HttpError(404,'NOT_FOUND','Order not found.');res.json({order:{orderNumber:order.order_number,status:order.status,paymentStatus:order.payment_status,total:order.total_minor/100,createdAt:order.created_at}});});
