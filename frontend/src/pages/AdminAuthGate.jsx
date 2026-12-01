@@ -26,7 +26,14 @@ export default function AdminAuthGate() {
       .catch(() => { setError('Backend connection failed. Please check the API URL and try again.'); setStatus('error'); });
   }, []);
 
-  async function signOut() {\n    await fetch(`${API_BASE}/admin/auth/logout`, { method: 'POST', credentials: 'include' }).catch(() => {});\n    setAccessToken('');\n    setPassword('');\n    setStatus('login');\n  }\n\n  async function signIn(event) {
+  async function signOut() {
+    await fetch(`${API_BASE}/admin/auth/logout`, { method: 'POST', credentials: 'include' }).catch(() => {});
+    setAccessToken('');
+    setPassword('');
+    setStatus('login');
+  }
+
+  async function signIn(event) {
     event.preventDefault();
     setError('');
     setStatus('submitting');
