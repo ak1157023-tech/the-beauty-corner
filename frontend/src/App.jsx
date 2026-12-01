@@ -18,11 +18,6 @@ import WishlistPage from './pages/WishlistPage.jsx';
 // Pages scheduled for the next build step. Each one is a real route today, so links never
 // break, and each is replaced by its finished page as we build it.
 const UPCOMING_PAGES = [
-  ['/men/:sub', 'Men'],
-  ['/women/:sub', 'Women'],
-  ['/kids/:sub', 'Kids'],
-  ['/beauty/:sub', 'Beauty & Cosmetics'],
-  ['/jewellery/:sub', 'Jewellery'],
 
 
 
@@ -41,10 +36,15 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="/shop" element={<ShopPage />} />
         <Route path="/men" element={<ShopPage title="Men" categorySlug="men" />} />
+        <Route path="/men/:sub" element={<ShopPage title="Men" departmentSlug="men" />} />
         <Route path="/women" element={<ShopPage title="Women" categorySlug="women" />} />
+        <Route path="/women/:sub" element={<ShopPage title="Women" departmentSlug="women" />} />
         <Route path="/kids" element={<ShopPage title="Kids" categorySlug="kids" />} />
+        <Route path="/kids/:sub" element={<ShopPage title="Kids" departmentSlug="kids" />} />
         <Route path="/beauty" element={<ShopPage title="Beauty & Cosmetics" categorySlug="beauty" />} />
+        <Route path="/beauty/:sub" element={<ShopPage title="Beauty & Cosmetics" departmentSlug="beauty" />} />
         <Route path="/jewellery" element={<ShopPage title="Jewellery" categorySlug="jewellery" />} />
+        <Route path="/jewellery/:sub" element={<ShopPage title="Jewellery" departmentSlug="jewellery" />} />
         <Route path="/new-arrivals" element={<ShopPage title="New Arrivals" collection="new-arrivals" />} />
         <Route path="/best-sellers" element={<ShopPage title="Best Sellers" collection="best-sellers" />} />
         <Route path="/about" element={<AboutPage />} />
