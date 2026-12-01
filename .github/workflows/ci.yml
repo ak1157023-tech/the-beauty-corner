@@ -35,5 +35,6 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - run: npm audit --audit-level=high
       - run: npm test --if-present
       - run: npm run build
