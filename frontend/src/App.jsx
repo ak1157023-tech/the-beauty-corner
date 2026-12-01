@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout.jsx';
 import HomePage from './pages/HomePage.jsx';
-import InProgressPage from './pages/InProgressPage.jsx';
+import { PrivacyPolicyPage, TermsPage, ReturnPolicyPage } from './pages/LegalPages.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import AdminAuthGate from './pages/AdminAuthGate.jsx';
 import ShopPage from './pages/ShopPage.jsx';
@@ -15,18 +15,6 @@ import AccountPage from './pages/AccountPage.jsx';
 import FAQPage from './pages/FAQPage.jsx';
 import ShippingPolicyPage from './pages/ShippingPolicyPage.jsx';
 import WishlistPage from './pages/WishlistPage.jsx';
-
-// Pages scheduled for the next build step. Each one is a real route today, so links never
-// break, and each is replaced by its finished page as we build it.
-const UPCOMING_PAGES = [
-
-
-
-
-  ['/privacy-policy', 'Privacy policy'],
-  ['/terms', 'Terms and conditions'],
-  ['/return-policy', 'Returns and refunds'],
-];
 
 export default function App() {
   return (
@@ -58,9 +46,9 @@ export default function App() {
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/order-tracking" element={<OrderTrackingPage />} />
-        {UPCOMING_PAGES.map(([path, title]) => (
-          <Route key={path} path={path} element={<InProgressPage title={title} />} />
-        ))}
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/return-policy" element={<ReturnPolicyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
