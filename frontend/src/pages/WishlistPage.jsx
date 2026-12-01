@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import ProductCard from '../components/product/ProductCard.jsx';
 import StateMessage from '../components/ui/StateMessage.jsx';
 import { useCart } from '../context/CartContext.jsx';
