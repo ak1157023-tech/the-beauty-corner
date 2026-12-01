@@ -13,6 +13,7 @@ import AboutPage from './pages/AboutPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import FAQPage from './pages/FAQPage.jsx';
+import ShippingPolicyPage from './pages/ShippingPolicyPage.jsx';
 import WishlistPage from './pages/WishlistPage.jsx';
 
 // Pages scheduled for the next build step. Each one is a real route today, so links never
@@ -24,7 +25,6 @@ const UPCOMING_PAGES = [
 
   ['/privacy-policy', 'Privacy policy'],
   ['/terms', 'Terms and conditions'],
-  ['/shipping-policy', 'Shipping policy'],
   ['/return-policy', 'Returns and refunds'],
 ];
 
@@ -52,6 +52,7 @@ export default function App() {
         <Route path="/account" element={<AccountPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/faq" element={<FAQPage />} />
+        <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
         <Route path="/search" element={<ShopPage title="Search products" />} />
         <Route path="/product/:slug" element={<ProductPage />} />
         <Route path="/cart" element={<CartPage />} />
