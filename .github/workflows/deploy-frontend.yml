@@ -34,8 +34,7 @@ jobs:
         run: npm run build
         env:
           # GitHub Pages serves this site from /YOUR-REPO-NAME/
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
-          # Not a secret. Set it later under Settings > Secrets and variables > Actions > Variables.
+          VITE_BASE_PATH: VITE_BASE_PATH: ${{ endsWith(github.event.repository.name, '.github.io') && '/' || format('/{0}/', github.event.repository.name) }}.
           VITE_API_URL: ${{ vars.VITE_API_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
