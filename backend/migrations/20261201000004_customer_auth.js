@@ -7,11 +7,11 @@ export async function up(knex) {
     t.increments('id').primary();
     t.integer('customer_id').notNullable().references('id').inTable('customers').onDelete('CASCADE');
     t.text('token_hash').notNullable().unique();
-    t.timestamp('expires_at').notNullable();
-    t.timestamp('revoked_at');
+    t.timestamp('expires_at', { useTz: true }).notNullable();
+    t.timestamp('revoked_at', { useTz: true });
     t.text('user_agent');
     t.text('ip_address');
-    t.timestamp('created_at').notNullable().defaultTo(knex.fn.now());
+    t.timestamp('created_at', { useTz: true }).notNullable().defaultTo(knex.fn.now());
     t.index(['customer_id', 'expires_at']);
   });
 }

@@ -4,7 +4,8 @@ export async function up(knex) {
     t.text('full_name').notNullable();
     t.text('email');
     t.text('phone').notNullable();
-    t.timestamps(true, true);
+    t.timestamp('created_at', { useTz: true }).notNullable().defaultTo(knex.fn.now());
+    t.timestamp('updated_at', { useTz: true }).notNullable().defaultTo(knex.fn.now());
     t.index('phone');
   });
   await knex.schema.createTable('orders', (t) => {
@@ -37,7 +38,7 @@ export async function up(knex) {
     t.text('status').notNullable();
     t.integer('changed_by').references('id').inTable('admin_users').onDelete('SET NULL');
     t.text('note');
-    t.timestamp('created_at').notNullable().defaultTo(knex.fn.now());
+    t.timestamp('created_at', { useTz: true }).notNullable().defaultTo(knex.fn.now());
   });
   await knex.schema.createTable('coupons', (t) => {
     t.increments('id').primary();
@@ -48,8 +49,8 @@ export async function up(knex) {
     t.integer('max_discount_minor');
     t.integer('usage_limit');
     t.integer('used_count').notNullable().defaultTo(0);
-    t.timestamp('starts_at');
-    t.timestamp('expires_at');
+    t.timestamp('starts_at', { useTz: true });
+    t.timestamp('expires_at', { useTz: true });
     t.boolean('is_active').notNullable().defaultTo(true);
     t.timestamps(true, true);
   });
@@ -62,7 +63,7 @@ export async function up(knex) {
     t.text('review_text');
     t.text('status').notNullable().defaultTo('pending');
     t.timestamp('created_at').notNullable().defaultTo(knex.fn.now());
-    t.timestamp('updated_at').notNullable().defaultTo(knex.fn.now());
+    t.timestamp('updated_at', { useTz: true }).notNullable().defaultTo(knex.fn.now());
   });
   await knex.raw("ALTER TABLE product_reviews ADD CONSTRAINT product_reviews_rating_chk CHECK (rating BETWEEN 1 AND 5), ADD CONSTRAINT product_reviews_status_chk CHECK (status IN ('pending','approved','rejected'))");
 }
