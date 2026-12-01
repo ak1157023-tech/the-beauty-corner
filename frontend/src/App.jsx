@@ -20,7 +20,6 @@ const UPCOMING_PAGES = [
   ['/jewellery/:sub', 'Jewellery'],
 
   ['/search', 'Search'],
-  ['/wishlist', 'Wishlist'],
 
 
   ['/account', 'My account'],
