@@ -4,11 +4,11 @@ import HomePage from './pages/HomePage.jsx';
 import InProgressPage from './pages/InProgressPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import AdminAuthGate from './pages/AdminAuthGate.jsx';
+import ShopPage from './pages/ShopPage.jsx';
 
 // Pages scheduled for the next build step. Each one is a real route today, so links never
 // break, and each is replaced by its finished page as we build it.
 const UPCOMING_PAGES = [
-  ['/shop', 'Shop'],
   ['/men', 'Men'],
   ['/men/:sub', 'Men'],
   ['/women', 'Women'],
@@ -43,6 +43,7 @@ export default function App() {
       <Route path="/admin" element={<AdminAuthGate />} />
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
+        <Route path="/shop" element={<ShopPage />} />
         {UPCOMING_PAGES.map(([path, title]) => (
           <Route key={path} path={path} element={<InProgressPage title={title} />} />
         ))}
