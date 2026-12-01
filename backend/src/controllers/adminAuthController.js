@@ -4,6 +4,7 @@ import {
   createFirstAdmin,
   createRefreshSession,
   getAccessToken,
+  getAdminSetupStatus,
   getRefreshCookieOptions,
   revokeRefreshSession,
   rotateRefreshSession,
@@ -11,10 +12,13 @@ import {
 
 const COOKIE_NAME = 'tbc_admin_refresh';
 
+export const adminSetupStatus = asyncHandler(async (_req, res) => {
+  res.json({ setupAvailable: await getAdminSetupStatus() });
+});
+
 export const setupAdmin = asyncHandler(async (req, res) => {
-  const result = await createFirstAdmin(req.body, req.get('x-admin-setup-token'));
+  const result = await createFirstAdmin(req.body);
   if (result.error === 'SETUP_UNAVAILABLE') throw new HttpError(503, 'SETUP_UNAVAILABLE', 'Admin setup is not enabled on the server.');
-  if (result.error === 'INVALID_SETUP_TOKEN') throw new HttpError(403, 'INVALID_SETUP_TOKEN', 'The setup key is incorrect.');
   if (result.error === 'SETUP_ALREADY_COMPLETED') throw new HttpError(409, 'SETUP_ALREADY_COMPLETED', 'The first admin account has already been created.');
   const refreshToken = await createRefreshSession(result.admin, req);
   res.cookie(COOKIE_NAME, refreshToken, getRefreshCookieOptions());
