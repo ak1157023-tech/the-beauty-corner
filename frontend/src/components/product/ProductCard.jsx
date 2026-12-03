@@ -14,6 +14,7 @@ export default function ProductCard({ product, symbol = '৳' }) {
   const href = `/product/${slug}`;
   const percent = discountPercent(regularPrice, salePrice);
   const [primary, secondary] = images;
+  const fallbackImage = product.departmentImageUrl || '';
   const category = product.subcategoryName || product.departmentName;
 
   // One badge at a time: sold out beats sale, sale beats new.
@@ -25,10 +26,18 @@ export default function ProductCard({ product, symbol = '৳' }) {
   return (
     <article className={styles.card}>
       <Link to={href} className={styles.media} tabIndex={-1} aria-hidden="true">
-        {primary ? (
+        {primary?.url || fallbackImage ? (
           <img
             className={styles.image}
-            src={primary.url}
+            src={primary?.url || fallbackImage}
+            onError={(event) => {
+              if (fallbackImage && event.currentTarget.src !== fallbackImage) {
+                event.currentTarget.onerror = () => { event.currentTarget.hidden = true; };
+                event.currentTarget.src = fallbackImage;
+              } else {
+                event.currentTarget.hidden = true;
+              }
+            }}
             alt=""
             width="600"
             height="800"
@@ -38,7 +47,7 @@ export default function ProductCard({ product, symbol = '৳' }) {
         ) : (
           <ImagePlaceholder label={`${name}, image coming soon`} />
         )}
-        {primary && secondary && (
+        {primary?.url && secondary && (
           <img className={styles.hoverImage} src={secondary.url} alt="" width="600" height="800" loading="lazy" decoding="async" />
         )}
         {badge && <span className={`${styles.badge} ${badge.light ? styles.badgeLight : ''}`}>{badge.text}</span>}
