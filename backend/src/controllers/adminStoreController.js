@@ -26,7 +26,10 @@ export const adminProducts = asyncHandler(async (req,res) => {
 export const createProduct = asyncHandler(async(req,res)=>{
  const b=req.body||{};
  if(!b.name||!b.categoryId||!Number.isFinite(Number(b.price))||Number(b.price)<0) throw new HttpError(400,'INVALID_PRODUCT','Name, category and a valid price are required.');
- const slug=slugify(b.slug||b.name), sku=String(b.sku||('TBC-'+Date.now())).trim();
+ const sku=String(b.sku||('TBC-'+Date.now())).trim();
+ // Product names are not unique (e.g. multiple Kashmiri Churi listings).
+ // Include the unique SKU in the URL slug to avoid products_slug_key conflicts.
+ const slug=slugify((b.slug||b.name)+'-'+sku);
  const [p]=await db('products').insert({sku,slug,name:String(b.name).trim(),description:b.description||'',category_id:Number(b.categoryId),subcategory_id:b.subcategoryId?Number(b.subcategoryId):null,product_type:b.productType||'other',brand:b.brand||null,regular_price_minor:money(Number(b.price)*100),sale_price_minor:b.salePrice?money(Number(b.salePrice)*100):null,status:b.status||'active',is_featured:!!b.featured,is_new_arrival:!!b.newArrival,is_best_seller:!!b.bestSeller,tags:Array.isArray(b.tags)?b.tags:[]}).returning('*');
  for(const [i,url] of (Array.isArray(b.images)?b.images:[]).filter(Boolean).entries()) await db('product_images').insert({product_id:p.id,url:String(url),sort_order:i});
  const attrs=Array.isArray(b.variants)&&b.variants.length?b.variants:[{sku:sku+'-DEFAULT',attributes:{}}];
