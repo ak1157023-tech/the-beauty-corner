@@ -5,7 +5,7 @@ const EMPTY = {
   hero: { title: 'Elegance in Every Detail.', subtitle: 'Fashion, beauty and jewellery, chosen with care.', ctaLabel: 'Shop new arrivals', ctaLink: '/new-arrivals', secondaryLabel: 'Explore women', secondaryLink: '/women', imageUrl: '', imageAlt: '' },
   promo: { active: false, title: '', text: '', ctaLabel: '', ctaLink: '/shop' },
   brandStory: { title: '', body: '', ctaLabel: '', ctaLink: '/about', imageUrl: '' },
-  homePage: { showHero: true, showCollections: true, collectionsTitle: 'Shop by collection', showNewArrivals: true, newArrivalsTitle: 'New Arrivals', showPromo: true, showBestSellers: true, bestSellersTitle: 'Best Sellers', showFeatured: true, featuredTitle: 'Featured', showBrandStory: true, showNewsletter: true },
+  homePage: { showHero: true, showCollections: true, showMenCollection: false, collectionsTitle: 'Shop by collection', showNewArrivals: true, newArrivalsTitle: 'New Arrivals', showPromo: true, showBestSellers: true, bestSellersTitle: 'Best Sellers', showFeatured: true, featuredTitle: 'Featured', showBrandStory: true, showNewsletter: true },
   logo: { imageUrl: '', imageAlt: 'The Beauty Corner' },
   theme: { primary: '#111111', accent: '#e8dfd2', background: '#faf9f6' },
 };
@@ -102,6 +102,7 @@ export default function HomePageEditor({ request, onNotice }) {
     <section className="admin-panel">
       <div className="hpe-heading"><div><h2>Collection section</h2><p>Show or hide the collection tiles and change their heading.</p></div><label className="hpe-toggle"><input type="checkbox" checked={value.homePage.showCollections} onChange={(e) => update('homePage', 'showCollections', e.target.checked)} /> Show section</label></div>
       <label className="hpe-field">Section heading<input value={value.homePage.collectionsTitle} onChange={(e) => update('homePage', 'collectionsTitle', e.target.value)} /></label>
+      <label className="hpe-toggle hpe-single-toggle"><input type="checkbox" checked={value.homePage.showMenCollection} onChange={(e) => update('homePage', 'showMenCollection', e.target.checked)} /> Show Men collection on homepage</label>
     </section>
 
     <section className="admin-panel">
