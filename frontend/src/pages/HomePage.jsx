@@ -8,7 +8,7 @@ import { useCategories, useHomeCatalog, useStoreSettings } from '../hooks/useCat
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 
 const HOME_DEFAULTS = {
-  showHero: true, showCollections: true, showMenCollection: false, collectionsTitle: 'Shop by collection',
+  showHero: true, showCollections: true, showMenCollection: false, showKidsCollection: false, collectionsTitle: 'Shop by collection',
   showNewArrivals: true, newArrivalsTitle: 'New Arrivals', showPromo: true,
   showBestSellers: true, bestSellersTitle: 'Best Sellers', showFeatured: true,
   featuredTitle: 'Featured', showBrandStory: true, showNewsletter: true,
@@ -36,7 +36,7 @@ export default function HomePage() {
   return (
     <>
       {page.showHero && <Hero hero={settings.hero} />}
-      {page.showCollections && <CollectionGrid categories={categories} title={page.collectionsTitle} showMen={page.showMenCollection} />}
+      {page.showCollections && <CollectionGrid categories={categories} title={page.collectionsTitle} showMen={page.showMenCollection} showKids={page.showKidsCollection} />}
       {page.showNewArrivals && <ProductRail title={page.newArrivalsTitle || 'New Arrivals'} products={home.data?.newArrivals} viewAllTo="/new-arrivals" {...rail} />}
       {page.showPromo && <PromoBanner promo={settings.promo} />}
       {page.showBestSellers && <ProductRail title={page.bestSellersTitle || 'Best Sellers'} products={home.data?.bestSellers} viewAllTo="/best-sellers" {...rail} />}
