@@ -1,16 +1,2 @@
-.preview {
-  padding: 0.5rem var(--gutter);
-  background: var(--color-beige);
-  color: var(--color-black);
-  font-size: var(--text-xs);
-  text-align: center;
-}
-
-.announcement {
-  padding: 0.6rem var(--gutter);
-  background: var(--color-black);
-  color: var(--color-white);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-align: center;
-}
+.preview { padding: .5rem var(--gutter); background: #f6dfe6; color: #4b2d35; font-size: var(--text-xs); text-align: center; }
+.announcement { padding: .55rem var(--gutter); background: #f7e9e2; color: #47332d; font-size: var(--text-xs); letter-spacing: .035em; text-align: center; }
