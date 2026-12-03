@@ -11,6 +11,7 @@ const CARD_COLUMNS = [
   'p.is_best_seller',
   'c.name as department_name',
   'c.slug as department_slug',
+  'c.image_url as department_image_url',
   'sc.name as subcategory_name',
   'sc.slug as subcategory_slug',
 ];
@@ -54,6 +55,7 @@ async function hydrateCards(rows) {
       name: row.name,
       departmentName: row.department_name,
       departmentSlug: row.department_slug,
+      departmentImageUrl: row.department_image_url,
       subcategoryName: row.subcategory_name,
       subcategorySlug: row.subcategory_slug,
       regularPrice: row.regular_price_minor,
@@ -180,7 +182,7 @@ export async function getCategoryTree() {
       imageUrl: dept.image_url,
       children: rows
         .filter((c) => c.parent_id === dept.id)
-        .map((c) => ({ id: c.id, name: c.name, slug: c.slug })),
+        .map((c) => ({ id: c.id, name: c.name, slug: c.slug, imageUrl: c.image_url })),
     }));
 }
 
