@@ -36,6 +36,12 @@ export default function HomePage() {
   return (
     <>
       {page.showHero && <Hero hero={settings.hero} />}
+      <section className="trust-strip" aria-label="Shopping benefits">
+        <div><strong>Bangladesh-wide delivery</strong><span>Across the country</span></div>
+        <div><strong>Cash on Delivery</strong><span>Pay when it arrives</span></div>
+        <div><strong>Easy ordering</strong><span>Shop with confidence</span></div>
+        <div><strong>Customer support</strong><span>We are here to help</span></div>
+      </section>
       {page.showCollections && <CollectionGrid categories={categories} title={page.collectionsTitle} />}
       {page.showNewArrivals && <ProductRail title={page.newArrivalsTitle || 'New Arrivals'} products={home.data?.newArrivals} viewAllTo="/new-arrivals" {...rail} />}
       {page.showPromo && <PromoBanner promo={settings.promo} />}
