@@ -127,3 +127,29 @@ ul {
     scroll-behavior: auto !important;
   }
 }
+
+/* Editorial shopping-benefit strip on the homepage. */
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  padding: .9rem var(--gutter);
+  background: #fff8f4;
+  border-block: 1px solid var(--color-line);
+}
+.trust-strip > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .12rem;
+  padding: .55rem .25rem;
+  text-align: center;
+}
+.trust-strip strong { color: #3a2924; font-size: .82rem; font-weight: 600; }
+.trust-strip span { color: #8b7770; font-size: .72rem; }
+@media (min-width: 760px) {
+  .trust-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .trust-strip > div + div { border-left: 1px solid #e9d8d0; }
+  .trust-strip strong { font-size: .9rem; }
+  .trust-strip span { font-size: .78rem; }
+}
