@@ -8,7 +8,8 @@ export const cloudinaryUploadSignature = asyncHandler(async (req, res) => {
     throw new HttpError(503, 'IMAGE_STORAGE_NOT_CONFIGURED', 'Image storage is not configured yet. Add Cloudinary credentials to the backend environment.');
   }
   const timestamp = Math.floor(Date.now() / 1000);
-  const folder = req.body?.folder === 'homepage' ? 'the-beauty-corner/homepage' : 'the-beauty-corner/products';
+  const folderName = ['homepage', 'categories'].includes(req.body?.folder) ? req.body.folder : 'products';
+  const folder = `the-beauty-corner/${folderName}`;
   const params = { folder, timestamp };
   const toSign = Object.keys(params).sort().map((key) => key + '=' + params[key]).join('&');
   const signature = crypto.createHash('sha1').update(toSign + CLOUDINARY_API_SECRET).digest('hex');

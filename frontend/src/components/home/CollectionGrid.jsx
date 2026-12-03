@@ -4,6 +4,7 @@ import { DEPARTMENTS } from '../../config/defaults.js';
 import styles from './CollectionGrid.module.css';
 
 // Names and photos come from the database when available.
+const normalizeName = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 export default function CollectionGrid({ categories = [], title = 'Shop by collection', showMen = true, showKids = false }) {
   const visibleDepartments = DEPARTMENTS.filter((department) => {
     if (department.slug === 'men' && !showMen) return false;
@@ -11,7 +12,7 @@ export default function CollectionGrid({ categories = [], title = 'Shop by colle
     return true;
   });
   const tiles = visibleDepartments.map((fallback) => {
-    const live = categories.find((c) => c.slug === fallback.slug);
+    const live = categories.find((c) => c.slug === fallback.slug || normalizeName(c.name) === normalizeName(fallback.name));
     return { slug: fallback.slug, name: live?.name ?? fallback.name, imageUrl: live?.imageUrl || live?.children?.find((child) => child.imageUrl)?.imageUrl || '' };
   });
 
