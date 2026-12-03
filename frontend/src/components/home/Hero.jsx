@@ -6,16 +6,13 @@ export default function Hero({ hero }) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.copy}>
-        <h1 id="hero-title" className={styles.title}>
-          {hero.title}
-        </h1>
+        <p className={styles.eyebrow}>THE BEAUTY CORNER · FASHION · BEAUTY · MORE</p>
+        <h1 id="hero-title" className={styles.title}>{hero.title}</h1>
         {hero.subtitle && <p className={styles.subtitle}>{hero.subtitle}</p>}
         <div className={styles.actions}>
           {hero.ctaLabel && <Button to={hero.ctaLink || '/shop'}>{hero.ctaLabel}</Button>}
           {hero.secondaryLabel && (
-            <Button to={hero.secondaryLink || '/shop'} variant="outline">
-              {hero.secondaryLabel}
-            </Button>
+            <Button to={hero.secondaryLink || '/shop'} variant="outline">{hero.secondaryLabel}</Button>
           )}
         </div>
       </div>
@@ -23,8 +20,9 @@ export default function Hero({ hero }) {
         {hero.imageUrl ? (
           <img src={hero.imageUrl} alt={hero.imageAlt || ''} className={styles.image} fetchpriority="high" />
         ) : (
-          <ImagePlaceholder label="Campaign image coming soon" tone="deep" />
+          <ImagePlaceholder label="Upload your campaign image from Home Page Editor" tone="deep" />
         )}
+        <span className={styles.imageCaption}>A little elegance, every day</span>
       </div>
     </section>
   );
