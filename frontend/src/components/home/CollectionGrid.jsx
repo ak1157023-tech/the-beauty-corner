@@ -4,8 +4,9 @@ import { DEPARTMENTS } from '../../config/defaults.js';
 import styles from './CollectionGrid.module.css';
 
 // Always shows the five departments. Names and photos come from the database when available.
-export default function CollectionGrid({ categories = [], title = 'Shop by collection' }) {
-  const tiles = DEPARTMENTS.map((fallback) => {
+export default function CollectionGrid({ categories = [], title = 'Shop by collection', showMen = true }) {
+  const visibleDepartments = showMen ? DEPARTMENTS : DEPARTMENTS.filter((department) => department.slug !== 'men');
+  const tiles = visibleDepartments.map((fallback) => {
     const live = categories.find((c) => c.slug === fallback.slug);
     return { slug: fallback.slug, name: live?.name ?? fallback.name, imageUrl: live?.imageUrl ?? '' };
   });
