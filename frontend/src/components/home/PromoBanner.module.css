@@ -1,32 +1,22 @@
 .banner {
-  padding-block: clamp(3.5rem, 9vw, 7.5rem);
-  background: var(--color-black);
-  color: var(--color-white);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  background: linear-gradient(110deg, #f8dce5, #fff0e8 52%, #f3d9d0);
+  color: #2b201d;
 }
-
-.inner {
-  display: grid;
-  gap: var(--space-6);
-  align-items: end;
+.banner::after {
+  content: '♡';
+  position: absolute;
+  right: 5%;
+  top: -2.2rem;
+  color: rgba(255,255,255,.5);
+  font-family: var(--font-display);
+  font-size: clamp(10rem, 25vw, 22rem);
+  line-height: 1;
+  pointer-events: none;
 }
-
-.title {
-  max-width: 14ch;
-  font-size: var(--text-display-m);
-}
-
-.side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-5);
-  max-width: 28rem;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-@media (min-width: 900px) {
-  .inner {
-    grid-template-columns: 1.2fr 1fr;
-    gap: var(--space-8);
-  }
-}
+.inner { position: relative; z-index: 1; display: grid; gap: var(--space-5); align-items: center; }
+.title { max-width: 14ch; font-size: var(--text-display-m); color: #2b201d; }
+.side { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); max-width: 28rem; color: #67514b; }
+@media (min-width: 900px) { .inner { grid-template-columns: 1.2fr 1fr; gap: var(--space-8); } }
