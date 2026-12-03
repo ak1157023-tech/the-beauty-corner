@@ -7,11 +7,19 @@ import ProductRail from '../components/product/ProductRail.jsx';
 import { useCategories, useHomeCatalog, useStoreSettings } from '../hooks/useCatalog.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 
+const HOME_DEFAULTS = {
+  showHero: true, showCollections: true, collectionsTitle: 'Shop by collection',
+  showNewArrivals: true, newArrivalsTitle: 'New Arrivals', showPromo: true,
+  showBestSellers: true, bestSellersTitle: 'Best Sellers', showFeatured: true,
+  featuredTitle: 'Featured', showBrandStory: true, showNewsletter: true,
+};
+
 export default function HomePage() {
   const { settings } = useStoreSettings();
   const { categories } = useCategories();
   const home = useHomeCatalog();
   const symbol = settings.currency.symbol;
+  const page = { ...HOME_DEFAULTS, ...(settings.homePage || {}) };
 
   useDocumentMeta({
     title: '',
@@ -27,21 +35,14 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero hero={settings.hero} />
-      <CollectionGrid categories={categories} />
-      <ProductRail title="New Arrivals" products={home.data?.newArrivals} viewAllTo="/new-arrivals" {...rail} />
-      <PromoBanner promo={settings.promo} />
-      <ProductRail title="Best Sellers" products={home.data?.bestSellers} viewAllTo="/best-sellers" {...rail} />
-      <ProductRail
-        title="Featured"
-        products={home.data?.featured}
-        viewAllTo="/shop"
-        viewAllLabel="Shop all"
-        tone="beige"
-        {...rail}
-      />
-      <BrandStory story={settings.brandStory} />
-      <Newsletter />
+      {page.showHero && <Hero hero={settings.hero} />}
+      {page.showCollections && <CollectionGrid categories={categories} title={page.collectionsTitle} />}
+      {page.showNewArrivals && <ProductRail title={page.newArrivalsTitle || 'New Arrivals'} products={home.data?.newArrivals} viewAllTo="/new-arrivals" {...rail} />}
+      {page.showPromo && <PromoBanner promo={settings.promo} />}
+      {page.showBestSellers && <ProductRail title={page.bestSellersTitle || 'Best Sellers'} products={home.data?.bestSellers} viewAllTo="/best-sellers" {...rail} />}
+      {page.showFeatured && <ProductRail title={page.featuredTitle || 'Featured'} products={home.data?.featured} viewAllTo="/shop" viewAllLabel="Shop all" tone="beige" {...rail} />}
+      {page.showBrandStory && <BrandStory story={settings.brandStory} />}
+      {page.showNewsletter && <Newsletter />}
     </>
   );
 }

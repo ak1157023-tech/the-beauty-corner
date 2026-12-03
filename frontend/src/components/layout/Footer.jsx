@@ -27,7 +27,7 @@ export default function Footer({ settings }) {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.brand}>
-          <Logo variant="light" className={styles.logo} />
+          <Logo variant="light" className={styles.logo} imageUrl={settings.logo?.imageUrl} imageAlt={settings.logo?.imageAlt || 'The Beauty Corner'} />
           <p className={styles.tagline}>{store.tagline}</p>
           {social.length > 0 && (
             <ul className={styles.social}>

@@ -20,19 +20,26 @@ export default function MainLayout() {
   const { categories } = useCategories();
   const { itemCount } = useCart();
 
+  const validHex = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback;
+  const themeStyle = {
+    '--color-black': validHex(settings.theme?.primary, '#111111'),
+    '--color-beige': validHex(settings.theme?.accent, '#e8dfd2'),
+    '--color-bg': validHex(settings.theme?.background, '#faf9f6'),
+  };
+
   return (
-    <>
+    <div className="storefront-theme" style={themeStyle}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <ScrollToTop />
       <PreviewBanner />
       <AnnouncementBar announcement={settings.announcement} />
-      <Header categories={categories} itemCount={itemCount} />
+      <Header categories={categories} itemCount={itemCount} logo={settings.logo} />
       <main id="main">
         <Outlet />
       </main>
       <Footer settings={settings} />
-    </>
+    </div>
   );
 }

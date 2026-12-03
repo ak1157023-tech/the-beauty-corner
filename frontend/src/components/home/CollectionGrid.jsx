@@ -4,7 +4,7 @@ import { DEPARTMENTS } from '../../config/defaults.js';
 import styles from './CollectionGrid.module.css';
 
 // Always shows the five departments. Names and photos come from the database when available.
-export default function CollectionGrid({ categories = [] }) {
+export default function CollectionGrid({ categories = [], title = 'Shop by collection' }) {
   const tiles = DEPARTMENTS.map((fallback) => {
     const live = categories.find((c) => c.slug === fallback.slug);
     return { slug: fallback.slug, name: live?.name ?? fallback.name, imageUrl: live?.imageUrl ?? '' };
@@ -14,7 +14,7 @@ export default function CollectionGrid({ categories = [] }) {
     <section className="section" aria-labelledby="collections-title">
       <div className="container">
         <h2 id="collections-title" className={styles.title}>
-          Shop by collection
+          {title || 'Shop by collection'}
         </h2>
         <ul className={styles.grid}>
           {tiles.map((tile, index) => (

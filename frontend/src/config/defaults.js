@@ -26,6 +26,14 @@ export const DEFAULT_SETTINGS = {
   },
   promo: { active: false, title: '', text: '', ctaLabel: '', ctaLink: '/' },
   brandStory: { title: '', body: '', ctaLabel: '', ctaLink: '/about', imageUrl: '' },
+  homePage: {
+    showHero: true, showCollections: true, collectionsTitle: 'Shop by collection',
+    showNewArrivals: true, newArrivalsTitle: 'New Arrivals', showPromo: true,
+    showBestSellers: true, bestSellersTitle: 'Best Sellers', showFeatured: true,
+    featuredTitle: 'Featured', showBrandStory: true, showNewsletter: true,
+  },
+  logo: { imageUrl: '', imageAlt: 'The Beauty Corner' },
+  theme: { primary: '#111111', accent: '#e8dfd2', background: '#faf9f6' },
 };
 
 // The five departments. Names and images are overridden by the database when available.

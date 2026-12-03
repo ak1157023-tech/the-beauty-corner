@@ -7,7 +7,7 @@ import { MAIN_NAV } from '../../config/defaults.js';
 import styles from './Header.module.css';
 
 // itemCount is wired to the real shopping bag in the next step (cart and wishlist).
-export default function Header({ categories = [], itemCount = 0 }) {
+export default function Header({ categories = [], itemCount = 0, logo = {} }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
   const { pathname } = useLocation();
@@ -39,7 +39,7 @@ export default function Header({ categories = [], itemCount = 0 }) {
         </button>
 
         <Link to="/" className={styles.logoLink} aria-label="The Beauty Corner, home">
-          <Logo />
+          <Logo imageUrl={logo.imageUrl} imageAlt={logo.imageAlt || 'The Beauty Corner'} />
         </Link>
 
         <nav className={styles.nav} aria-label="Main">
