@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import './AdminDashboard.css';
+import HomePageEditor from './HomePageEditor.jsx';
 
 const configuredApiUrl=(import.meta.env.VITE_API_URL||import.meta.env.VITE_API_BASE_URL||'https://the-beauty-corner-api.onrender.com').trim().replace(/\/+$/,'');
 const API=configuredApiUrl.endsWith('/api/v1')?configuredApiUrl:`${configuredApiUrl}/api/v1`;
-const nav=[['Overview','Overview'],['Products','Products'],['Categories','Categories'],['Orders','Orders'],['Customers','Customers'],['Coupons','Coupons'],['Reviews','Reviews'],['Store settings','Settings']];
+const nav=[['Overview','Overview'],['Products','Products'],['Categories','Categories'],['Orders','Orders'],['Customers','Customers'],['Coupons','Coupons'],['Reviews','Reviews'],['Home Page Editor','Home Page Editor'],['Store settings','Settings']];
 const money=n=>'৳ '+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
 export default function AdminDashboard({accessToken,onLogout}){
  const [active,setActive]=useState('Overview'),[data,setData]=useState([]),[categories,setCategories]=useState([]),[stats,setStats]=useState({}),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
@@ -56,6 +57,7 @@ export default function AdminDashboard({accessToken,onLogout}){
  <label>Expiry date (optional)<input type="date" value={coupon.expiresAt} onChange={e=>setCoupon({...coupon,expiresAt:e.target.value})}/></label>
  <button className="admin-primary-btn">Create coupon</button></form></section><section className="admin-panel"><h2>Coupons</h2><DataTable rows={data} cols={['code','discount_type','discount_value','used_count','is_active','expires_at']}/></section></>}
  {active==='Reviews'&&<section className="admin-panel"><h2>Product reviews</h2><DataTable rows={data} cols={['product_name','customer_name','rating','review_text','status']} action={r=><select value={r.status} onChange={e=>review(r.id,e.target.value)}>{['pending','approved','rejected'].map(s=><option key={s}>{s}</option>)}</select>}/></section>}
+ {active==='Home Page Editor'&&<HomePageEditor request={request} onNotice={setNotice}/>}
  {active==='Settings'&&<section className="admin-panel"><h2>Store settings (JSON values)</h2><form className="admin-form" onSubmit={saveSettings}>{Object.entries(settings).map(([k,v])=><label key={k}>{k}<textarea value={v} onChange={e=>setSettings({...settings,[k]:e.target.value})}/></label>)}<button className="admin-primary-btn">Save settings</button></form></section>}
  <footer className="admin-footer">THE BEAUTY CORNER <span>Admin workspace</span></footer></div></main></div>;
 }
