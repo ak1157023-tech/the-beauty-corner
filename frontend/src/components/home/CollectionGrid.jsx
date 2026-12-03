@@ -12,7 +12,7 @@ export default function CollectionGrid({ categories = [], title = 'Shop by colle
   });
   const tiles = visibleDepartments.map((fallback) => {
     const live = categories.find((c) => c.slug === fallback.slug);
-    return { slug: fallback.slug, name: live?.name ?? fallback.name, imageUrl: live?.imageUrl ?? '' };
+    return { slug: fallback.slug, name: live?.name ?? fallback.name, imageUrl: live?.imageUrl || live?.children?.find((child) => child.imageUrl)?.imageUrl || '' };
   });
 
   return (
@@ -27,7 +27,7 @@ export default function CollectionGrid({ categories = [], title = 'Shop by colle
               <Link to={`/${tile.slug}`} className={styles.link}>
                 <span className={styles.media}>
                   {tile.imageUrl ? (
-                    <img src={tile.imageUrl} alt="" loading="lazy" decoding="async" className={styles.image} />
+                    <img src={tile.imageUrl} alt={`${tile.name} collection`} loading="lazy" decoding="async" className={styles.image} onError={(event) => { event.currentTarget.hidden = true; }} />
                   ) : (
                     <ImagePlaceholder label={`${tile.name} collection, image coming soon`} />
                   )}
